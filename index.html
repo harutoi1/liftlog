@@ -121,6 +121,9 @@ details.week .list{padding:0 14px 6px}
 .chartwrap .tip{font-size:13px;min-height:20px;text-align:center;color:var(--muted);margin-top:4px}
 .legend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted);margin-top:2px}
 .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px)}
+.sheet h3{margin:0 0 6px;font-size:20px}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%) translateY(20px);background:#222;color:#fff;padding:11px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:all .25s;z-index:20;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast.err{background:var(--bad)}
@@ -144,6 +147,8 @@ details.week .list{padding:0 14px 6px}
 <div id="toast"></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 <input type="file" id="importProgram" accept=".csv,text/csv,text/plain" hidden>
+<input type="file" id="importWeights" accept=".csv,text/csv,text/plain" hidden>
+<div id="sheet"></div>
 <script type="text/plain" id="programCsv">Week,Day,Exercise,Sets × Reps,Load (lb),RPE,Notes,Actual (log)
 W1 · Dec 7,Mon · Upper 1 (strength),BB bench: top set,1 × 5,190,7,Pause each rep on the chest briefly. Rest 3–4 min.,
 W1 · Dec 7,Mon · Upper 1 (strength),BB bench: backoffs,2 × 5,175,6–7,Top set went 1+ RPE over? Drop backoffs 5–10 lb.,
@@ -1072,7 +1077,8 @@ function vWeight() {
   let h = '<h1>Body weight</h1>';
   h += `<div class="card"><div class="row" style="align-items:flex-end"><div style="flex:1.1;min-width:0"><label class="lbl">Date</label><input type="date" id="wDate" value="${formDate}" max="${t}"></div><div style="flex:1;min-width:0"><label class="lbl">Weight (${unit()})</label><input id="wVal" inputmode="decimal" placeholder="${ws.length ? fmtW(ws[ws.length - 1].weight) : '150.0'}" value="${formEntry ? fmtW(formEntry.weight) : ''}"></div></div>
     <button class="btn block" style="margin-top:10px" data-action="saveWeight">${formEntry ? 'Update' : 'Log weight'}</button>
-    <div class="small muted" style="margin-top:8px">${todayEntry ? `Today is logged: ${fmtW(todayEntry.weight)} ${unit()}.` : 'Not logged today yet.'} Missed a day? Change the date to fill it in.</div></div>`;
+    <div class="small muted" style="margin-top:8px">${todayEntry ? `Today is logged: ${fmtW(todayEntry.weight)} ${unit()}.` : 'Not logged today yet.'} Missed a day? Change the date to fill it in.</div>
+    <button class="btn ghost block" style="margin-top:10px" data-action="importWeights">Import weigh-ins from a CSV file</button></div>`;
   if (!ws.length) return h + '<div class="card empty">Log your weight daily to see your 7-day average and weekly gain.</div>';
   const last = ws[ws.length - 1], prevWin = ws.filter(w => w.d <= last.d - 7 && w.d >= last.d - 13);
   const prevAvg = prevWin.length ? prevWin.reduce((a, w) => a + w.weight, 0) / prevWin.length : null, trend = trendPerWeek(ws, 28);
@@ -1116,6 +1122,8 @@ function vData() {
   try { if (localStorage.getItem(PREV_KEY)) h += `<button class="btn ghost block" data-action="undoImport" style="margin-bottom:12px">Undo last import</button>`; } catch (e) {}
   h += `<div class="row"><button class="btn ghost grow" data-action="exportCsvW">All sets .csv</button><button class="btn ghost grow" data-action="exportCsvB">Weights .csv</button></div>
     <p class="small muted" style="margin:6px 2px 0">CSV opens in Excel, Numbers or Google Sheets: one row per set with target vs. actual weight, reps and RPE.</p></div>`;
+  h += `<h2>Body-weight history</h2><div class="card"><button class="btn secondary block" data-action="importWeights">Import weigh-ins (.csv)</button>
+    <p class="small muted" style="margin:6px 2px 0">Works with exports from other apps (e.g. columns Day, Metric, Unit, Amount) and LiftLog's own weights CSV. kg is converted to lb automatically. Rows that aren't weight are ignored.</p></div>`;
   h += `<h2>Training program</h2><div class="card"><div class="b">${esc(D.programName)}</div><div class="small muted" style="margin-bottom:10px">${new Set(prog.map(t => t.group)).size} weeks · ${prog.length} workouts</div>
     <button class="btn secondary block" data-action="importProgram">Load a new program (.csv)</button>
     <p class="small muted" style="margin:6px 2px 12px">Same columns as your bulk sheet: Week, Day, Exercise, Sets × Reps, Load, RPE, Notes. Replaces the current program's workouts; your logged history stays.</p>
@@ -1336,6 +1344,10 @@ const actions = {
   },
   importJson: () => $('#importFile').click(),
   importProgram: () => $('#importProgram').click(),
+  importWeights: () => $('#importWeights').click(),
+  noop: () => {},
+  backupNow: async () => { closeSheet(); await actions.exportJson(); },
+  snoozeBackup: () => { D.settings.backupSnooze = Date.now() + 864e5; save(); closeSheet(); },
   restoreProgram: () => {
     if (!confirm('Restore the original bulk program? This replaces the program workouts (including any target edits you made). Logged history stays.')) return;
     D.templates = [...buildProgram(PROGRAM_CSV, D.exercises, 2026), ...D.templates.filter(t => !t.program)];
@@ -1406,9 +1418,71 @@ $('#importProgram').addEventListener('change', async e => {
   D.exercises = exs; D.templates = [...templates, ...D.templates.filter(t => !t.program)];
   D.programName = f.name.replace(/\.csv$/i, '').replace(/[_]+/g, ' '); save(); toast('Program loaded'); go({ name: 'workouts' });
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && (view.name === 'workouts' || view.name === 'weight')) render(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (view.name === 'workouts' || view.name === 'weight') render(); setTimeout(maybeRemindBackup, 400); });
+
+/* ---- weight CSV import ---- */
+const KG_TO_LB = 2.2046226218;
+function parseDateAny(v) {
+  v = String(v || '').trim(); let m;
+  if ((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  if ((m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))) { const y = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return `${y}-${pad(+m[1])}-${pad(+m[2])}`; }
+  return null;
+}
+function parseWeightCsv(text) {
+  const rows = parseCsv(text).filter(r => r.some(c => String(c).trim()));
+  if (rows.length < 2) throw new Error('no rows found');
+  const head = rows.shift().map(h => h.trim().toLowerCase());
+  const find = (...ks) => head.findIndex(h => ks.some(k => h === k || h.startsWith(k)));
+  const cDate = find('day', 'date'), cUnit = find('unit'), cMetric = find('metric', 'type');
+  let cVal = find('amount', 'value', 'weight', 'body weight', 'bodyweight');
+  if (cVal === cMetric) cVal = find('amount', 'value');
+  if (cDate < 0 || cVal < 0) throw new Error('needs a date column and a weight/amount column');
+  const headKg = /kg/.test(head[cVal]);
+  const out = new Map(); let skipped = 0;
+  for (const r of rows) {
+    if (cMetric >= 0 && !/weight/i.test(r[cMetric] || '')) { skipped++; continue; }
+    const date = parseDateAny(r[cDate]); let w = num(r[cVal]);
+    if (!date || !isFinite(w)) { skipped++; continue; }
+    const u = cUnit >= 0 ? String(r[cUnit] || '').trim().toLowerCase() : (headKg ? 'kg' : 'lb');
+    if (/^kg|kilo/.test(u)) w *= KG_TO_LB;
+    w = Math.round(w * 10) / 10;
+    if (!(w > 20 && w < 1000)) { skipped++; continue; }
+    out.set(date, w); // last value for a date wins
+  }
+  return { entries: [...out.entries()].map(([date, weight]) => ({ date, weight })).sort((a, b) => a.date < b.date ? -1 : 1), skipped };
+}
+$('#importWeights').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let res; try { res = parseWeightCsv(await f.text()); } catch (err) { toast("Couldn't read that file: " + err.message, true); return; }
+  const { entries, skipped } = res;
+  if (!entries.length) { toast('No weigh-ins found in that file', true); return; }
+  const have = new Map(D.weights.map(w => [w.date, w])), fresh = entries.filter(x => !have.has(x.date));
+  const differ = entries.filter(x => have.has(x.date) && Math.abs(have.get(x.date).weight - x.weight) >= 0.05);
+  let msg = `Found ${entries.length} weigh-ins (${fmtDate(entries[0].date, { year: true })} – ${fmtDate(entries[entries.length - 1].date, { year: true })}).\n\n${fresh.length} are new and will be added.`;
+  if (differ.length) msg += `\n${differ.length} date${differ.length > 1 ? 's' : ''} you already logged ha${differ.length > 1 ? 've' : 's'} a different value; your LiftLog entries are kept.`;
+  if (skipped) msg += `\n${skipped} row${skipped > 1 ? 's' : ''} skipped (not weight or unreadable).`;
+  if (!fresh.length) { toast(differ.length ? 'Nothing new: those dates are already logged' : 'All of these weigh-ins are already in LiftLog'); return; }
+  if (!confirm(msg + '\n\nImport now?')) return;
+  try { localStorage.setItem(PREV_KEY, JSON.stringify(D)); } catch (err) {}
+  D.weights.push(...fresh); save(); ui.wRange = 'all';
+  toast(`Imported ${fresh.length} weigh-ins`); go({ name: 'weight' });
+});
+
+/* ---- weekly backup reminder ---- */
+function closeSheet() { $('#sheet').innerHTML = ''; }
+function maybeRemindBackup() {
+  if (!(D.sessions.length + D.weights.length) || $('#sheet').innerHTML || view.name === 'log') return;
+  const last = D.settings.lastBackup, days = last ? Math.floor((Date.now() - last) / 864e5) : null;
+  if (days !== null && days < 7) return;
+  if (D.settings.backupSnooze && Date.now() < D.settings.backupSnooze) return;
+  $('#sheet').innerHTML = `<div class="sheet-bg" data-action="snoozeBackup"><div class="sheet" data-action="noop"><h3>Weekly backup</h3>
+    <p class="muted" style="margin:0 0 14px">${last ? `It's been ${days} days since your last backup.` : "You haven't saved a backup yet."} Your workouts and weigh-ins only live on this phone, so save a copy to Files (or iCloud Drive).</p>
+    <button class="btn block" data-action="backupNow">Back up now</button>
+    <button class="btn ghost block" style="margin-top:8px" data-action="snoozeBackup">Remind me tomorrow</button></div></div>`;
+}
 
 render();
+setTimeout(maybeRemindBackup, 600);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
