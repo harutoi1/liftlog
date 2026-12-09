@@ -782,8 +782,8 @@ function backupBanner() {
 function dayRow(t, isToday) {
   const ss = tplSessions(t), done = ss.length > 0;
   return `<div class="item"><div class="status ${done ? 'ok' : isToday ? 'today' : ''}">✓</div>
-    <div class="grow tap" data-action="editTpl" data-id="${t.id}"><div class="b ellipsis">${esc(t.name)}</div><div class="small muted ellipsis">${t.date ? fmtDate(t.date, { dow: true }) + ' · ' : ''}${t.exercises.length} exercises${done ? ' · logged ' + fmtDate(ss[0].date) : ''}</div></div>
-    <button class="btn ${done ? 'ghost' : ''} sm" data-action="start" data-id="${t.id}">${done ? 'Redo' : 'Start'}</button></div>`;
+    <div class="grow tap" ${done ? `data-action="openSession" data-id="${ss[0].id}"` : `data-action="editTpl" data-id="${t.id}"`}><div class="b ellipsis">${esc(t.name)}</div><div class="small muted ellipsis">${t.date ? fmtDate(t.date, { dow: true }) + ' · ' : ''}${t.exercises.length} exercises${done ? ' · logged ' + fmtDate(ss[0].date) : ''}</div></div>
+    ${done ? `<button class="btn ghost sm" data-action="editSession" data-id="${ss[0].id}">Edit</button>` : `<button class="btn sm" data-action="start" data-id="${t.id}">Start</button>`}</div>`;
 }
 function vWorkouts() {
   const t0 = today();
@@ -792,6 +792,7 @@ function vWorkouts() {
     const dr = D.draft, all = dr.items.flatMap(i => i.sets), done = all.filter(s => s.done).length;
     h += `<div class="card banner row between"><div class="grow"><div class="b">${dr.mode === 'edit' ? 'Editing a past workout' : 'Workout in progress'}</div><div class="small muted">${esc(dr.templateName)} · ${done}/${all.length} sets logged</div></div><button class="btn" data-action="resume">Resume</button></div>`;
   }
+  if (ui.deleted) h += `<div class="card banner warn row between"><div class="grow"><div class="b">Workout deleted</div><div class="small muted">${esc(ui.deleted.templateName || 'Workout')} · ${fmtDate(ui.deleted.date)}</div></div><button class="btn secondary sm" data-action="undoDelete">Undo</button></div>`;
   h += backupBanner();
   const prog = D.templates.filter(t => t.program);
   if (prog.length) {
@@ -897,7 +898,7 @@ function logCard(it, ei) {
   h += L ? `<div class="last small"><b>Last time</b> · ${fmtDate(L.session.date)}${L.session.templateName !== dr.templateName ? ` (${esc(L.session.templateName)})` : ''}: ${esc(L.entry.sets.filter(s => s.done).map(s => fmtSet(s.actual)).join(' · '))}${L.entry.userNote ? `<br><i>“${esc(L.entry.userNote)}”</i>` : ''}</div>` : `<div class="last small">No previous log for this exercise</div>`;
   h += `<div class="set-in hdr"><span>Weight</span><span>Reps</span><span>RPE</span><span></span></div>`;
   it.sets.forEach((s, si) => h += setRow(it, ei, s, si, L));
-  h += `<div class="row wrap" style="gap:4px 14px"><button class="link" data-action="addSet" data-ei="${ei}">+ Add set</button>${it.editing ? `<button class="link" style="color:var(--bad)" data-action="removeEx" data-ei="${ei}">Remove exercise</button>` : ''}</div>`;
+  h += `<div class="row wrap" style="gap:4px 14px"><button class="link" data-action="addSet" data-ei="${ei}">+ Add set</button>${it.sets.some(s => s.done || String(s.actual.weight) || String(s.actual.reps)) ? `<button class="link" data-action="clearEx" data-ei="${ei}">Clear numbers</button>` : ''}${it.editing ? `<button class="link" style="color:var(--bad)" data-action="removeEx" data-ei="${ei}">Remove exercise</button>` : ''}</div>`;
   h += `<textarea data-un="${ei}" rows="1" placeholder="Your notes: how it felt, cues, pain…">${esc(it.userNote || '')}</textarea>`;
   h += `<div class="ex-foot">${cardFoot(it)}</div></div>`;
   return h;
@@ -907,6 +908,7 @@ function vLog() {
   if (!dr) { view = { name: 'workouts' }; return vWorkouts(); }
   let h = `<button class="back" data-action="leaveLog">‹ ${dr.mode === 'edit' ? 'Back' : 'Workouts'}</button>`;
   h += `<h1 style="margin-bottom:2px">${esc(dr.templateName)}</h1><div class="muted small" style="margin:0 2px 12px">${esc(dr.group || '')}${dr.plannedDate ? ' · planned ' + fmtDate(dr.plannedDate, { dow: true }) : ''}</div>`;
+  if (dr.mode === 'edit') h += `<div class="card banner row between"><div class="grow"><div class="b">Editing a saved workout</div><div class="small muted">Change any number, then tap Save changes. To un-log a set, tap its green ✓.</div></div><button class="btn ghost sm" data-action="clearAll" style="color:var(--bad)">Empty all</button></div>`;
   h += `<div class="card"><label class="lbl">Date you lifted</label><input type="date" id="logDate" value="${dr.date}" max="${today()}"></div>`;
   h += `<p class="small muted" style="margin:0 4px 12px">Gray numbers are targets. Type what you actually did, or tap ✓ to log the target as done. Everything autosaves.</p>`;
   dr.items.forEach((it, ei) => h += logCard(it, ei));
@@ -948,6 +950,8 @@ function vSession() {
   const s = D.sessions.find(x => x.id === view.id);
   if (!s) { view = { name: 'workouts' }; return vWorkouts(); }
   let h = `<button class="back" data-action="tab" data-tab="workouts">‹ Workouts</button><h1 style="margin-bottom:2px">${esc(s.templateName || 'Workout')}</h1><div class="muted" style="margin:0 2px 14px">${fmtDate(s.date, { dow: true, year: true })}${s.group ? ' · ' + esc(s.group) : ''}</div>`;
+  h += `<div class="card"><div class="b" style="margin-bottom:8px">Fix a mistake</div><div class="row"><button class="btn grow" data-action="editSession" data-id="${s.id}">Edit numbers</button><button class="btn ghost grow" data-action="deleteSession" data-id="${s.id}" style="color:var(--bad)">Delete workout</button></div>
+    <p class="small muted" style="margin:8px 2px 0">Edit to change any weight, reps, RPE, date or note. Delete removes it from history and progress${s.templateId && D.templates.some(t => t.id === s.templateId && t.program) ? ', and marks the program day as not done' : ''}.</p></div>`;
   h += `<div class="card"><div class="b" style="margin-bottom:8px">Export this workout</div><div class="row"><button class="btn grow" data-action="exportSessionCsv" data-id="${s.id}">CSV file</button><button class="btn secondary grow" data-action="copySession" data-id="${s.id}">Copy as text</button></div></div>`;
   h += '<div class="card">';
   for (const e of s.entries) {
@@ -963,7 +967,7 @@ function vSession() {
     h += '</div>';
   }
   h += '</div>';
-  h += `<div class="row"><button class="btn secondary grow" data-action="editSession" data-id="${s.id}">Edit workout</button><button class="btn danger" data-action="deleteSession" data-id="${s.id}">Delete</button></div>`;
+  if (s.templateId && D.templates.some(t => t.id === s.templateId)) h += `<div class="row wrap" style="gap:4px 16px"><button class="link" data-action="editTpl" data-id="${s.templateId}">Change the plan for this day</button><button class="link" data-action="start" data-id="${s.templateId}">Log it again</button></div>`;
   return h;
 }
 const SET_CSV_HEADER = ['date', 'week', 'workout', 'exercise', 'set', 'set_type', 'target_weight', 'target_reps', 'target_rpe', 'actual_weight', 'actual_reps', 'actual_rpe', 'logged', 'est_1rm', 'program_note', 'set_note', 'your_note'];
@@ -1192,7 +1196,23 @@ const actions = {
         sets: e.sets.map(st => ({ label: st.label, warmup: !!st.warmup, note: st.note || '', target: { ...st.target },
           actual: st.done ? { weight: fmtW(st.actual.weight), reps: String(st.actual.reps), rpe: st.actual.rpe === null || st.actual.rpe === undefined ? '' : String(st.actual.rpe) } : { weight: '', reps: '', rpe: '' }, done: !!st.done })) })) });
   },
-  deleteSession: el => { if (!confirm('Delete this workout? This cannot be undone (unless you have a backup).')) return; D.sessions = D.sessions.filter(s => s.id !== el.dataset.id); save(); toast('Workout deleted'); go({ name: 'workouts' }); },
+  deleteSession: el => {
+    const s = D.sessions.find(x => x.id === el.dataset.id); if (!s) return;
+    if (!confirm(`Delete "${s.templateName || 'Workout'}" from ${fmtDate(s.date)}? You can undo right after.`)) return;
+    D.sessions = D.sessions.filter(x => x !== s);
+    if (D.draft && D.draft.mode === 'edit' && D.draft.sessionId === s.id) D.draft = null;
+    ui.deleted = s; save(); go({ name: 'workouts' });
+  },
+  undoDelete: () => { if (!ui.deleted) return; D.sessions.push(ui.deleted); const id = ui.deleted.id; ui.deleted = null; save(); toast('Workout restored'); go({ name: 'session', id }); },
+  clearEx: el => {
+    const ei = +el.dataset.ei, it = D.draft.items[ei];
+    if (!confirm(`Clear every number you logged for ${exName(it.exerciseId)}?`)) return;
+    it.sets.forEach(s => { s.actual = { weight: '', reps: '', rpe: '' }; s.done = false; }); save(); rerenderCard(ei);
+  },
+  clearAll: () => {
+    if (!confirm('Empty this workout? All logged numbers are cleared (targets stay). Nothing is saved until you tap Save.')) return;
+    D.draft.items.forEach(it => it.sets.forEach(s => { s.actual = { weight: '', reps: '', rpe: '' }; s.done = false; })); save(); go(view, true);
+  },
   leaveLog: () => { const dr = D.draft; go(dr && dr.mode === 'edit' && D.sessions.some(s => s.id === dr.sessionId) ? { name: 'session', id: dr.sessionId } : { name: 'workouts' }); },
   checkSet: el => {
     const ei = +el.dataset.ei, si = +el.dataset.si, it = D.draft.items[ei], s = it.sets[si];
@@ -1240,7 +1260,13 @@ const actions = {
     if (!dr.date || dr.date > today()) { toast('Pick a valid workout date', true); return; }
     for (const it of dr.items) for (let i = 0; i < it.sets.length; i++) if (it.sets[i].done && !validActual(it.sets[i].actual)) { toast(`Check ${exName(it.exerciseId)} set ${i + 1}`, true); return; }
     const all = dr.items.flatMap(i => i.sets), done = all.filter(s => s.done).length;
-    if (!done) { toast('Log at least one set first', true); return; }
+    if (!done) {
+      if (dr.mode === 'edit' && D.sessions.some(s => s.id === dr.sessionId)) {
+        if (!confirm('No sets are logged, so this workout would be empty. Delete it instead?')) return;
+        const s = D.sessions.find(x => x.id === dr.sessionId); D.sessions = D.sessions.filter(x => x !== s); D.draft = null; ui.deleted = s; save(); go({ name: 'workouts' }); return;
+      }
+      toast('Log at least one set first', true); return;
+    }
     if (done < all.length && !confirm(`${all.length - done} set${all.length - done > 1 ? 's are' : ' is'} not logged and will be saved as skipped. Finish anyway?`)) return;
     let prs = 0;
     const entries = dr.items.map(it => {
