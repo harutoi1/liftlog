@@ -11,43 +11,48 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <title>LiftLog</title>
 <style>
-:root{--bg:#f2f2f7;--card:#fff;--text:#111;--muted:#6b6b70;--line:#e3e3e8;--accent:#0a6cff;--accent-soft:#e6efff;--good:#1a8f4c;--good-soft:#e3f5ea;--bad:#d93025;--pr:#b86e00;--pr-soft:#fff2dc;--input:#f2f2f7}
-@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--muted:#9a9aa0;--line:#2c2c2e;--accent:#3d95ff;--accent-soft:#132a48;--good:#34c46f;--good-soft:#123222;--bad:#ff5c4d;--pr:#ffb340;--pr-soft:#3a2a10;--input:#2c2c2e}}
+:root{--bg:#f2f2f7;--card:#fff;--text:#111;--muted:#6b6b70;--line:#e5e5ea;--accent:#0a6cff;--accent-soft:#e6efff;--good:#1a8f4c;--good-soft:#e3f5ea;--bad:#d93025;--pr:#b86e00;--pr-soft:#fff2dc;--input:#f2f2f7;--ph:#a3a3a8}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--muted:#9a9aa0;--line:#2c2c2e;--accent:#3d95ff;--accent-soft:#132a48;--good:#34c46f;--good-soft:#123222;--bad:#ff5c4d;--pr:#ffb340;--pr-soft:#3a2a10;--input:#2c2c2e;--ph:#6a6a70}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-#app{padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 100px);max-width:640px;margin:0 auto}
-h1{font-size:30px;margin:6px 0 14px;letter-spacing:-.02em}
+#app{padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 100px);max-width:640px;margin:0 auto}
+h1{font-size:30px;margin:6px 0 14px;letter-spacing:-.02em;line-height:1.15}
 h2{font-size:13px;margin:22px 4px 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
 .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
 .row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}
-.muted{color:var(--muted)}.small{font-size:13px}.big{font-size:22px;font-weight:700}.b{font-weight:600}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:600}
 .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-.btn{background:var(--accent);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;min-height:44px}
+.btn{background:var(--accent);color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;min-height:44px;white-space:nowrap}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:15px}
 .btn.secondary{background:var(--accent-soft);color:var(--accent)}
 .btn.ghost{background:var(--input);color:var(--text)}
 .btn.danger{background:transparent;color:var(--bad)}
 .btn.block{width:100%;display:block}
 .btn:active{opacity:.75}
 .link{color:var(--accent);font-weight:500;min-height:44px;display:inline-flex;align-items:center}
-.back{color:var(--accent);font-size:17px;min-height:44px;display:inline-flex;align-items:center;gap:2px;margin-left:-4px}
-.chip{padding:7px 12px;border-radius:999px;background:var(--input);font-size:14px;min-height:36px}
+.back{color:var(--accent);font-size:17px;min-height:44px;display:inline-flex;align-items:center;margin-left:-2px}
+.chip{padding:7px 12px;border-radius:999px;background:var(--input);font-size:14px;min-height:36px;white-space:nowrap}
 .chip.on{background:var(--accent);color:#fff}
 .seg{display:flex;background:var(--input);border-radius:10px;padding:2px;gap:2px}
 .seg button{flex:1;padding:8px 6px;border-radius:8px;font-size:14px;font-weight:500;min-height:36px}
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-input,select{font:inherit;font-size:17px;color:var(--text);background:var(--input);border:1.5px solid transparent;border-radius:10px;padding:9px 12px;min-height:44px;width:100%;-webkit-appearance:none;appearance:none}
+input,select,textarea{font:inherit;font-size:16px;color:var(--text);background:var(--input);border:1.5px solid transparent;border-radius:10px;padding:9px 10px;min-height:44px;width:100%;-webkit-appearance:none;appearance:none}
+textarea{resize:vertical;min-height:44px;line-height:1.35}
+input::placeholder,textarea::placeholder{color:var(--ph)}
 input[type=date]{min-width:0}
-input:focus,select:focus{outline:none;border-color:var(--accent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+input.bad{border-color:var(--bad)}
 label.lbl{display:block;font-size:12px;color:var(--muted);margin:0 0 4px 2px;font-weight:500}
-.list .item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.list .item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list .item:last-child{border-bottom:0}
-.item.tap{cursor:pointer}
+.tap{cursor:pointer}
 .chev{color:var(--muted);font-size:20px}
 .empty{padding:22px 10px;text-align:center;color:var(--muted)}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--pr-soft);color:var(--pr);vertical-align:middle}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--pr-soft);color:var(--pr);vertical-align:middle;white-space:nowrap}
 .badge.first{background:var(--accent-soft);color:var(--accent)}
 .banner{border-left:4px solid var(--accent)}
 .banner.warn{border-left-color:var(--pr)}
@@ -59,23 +64,53 @@ label.lbl{display:block;font-size:12px;color:var(--muted);margin:0 0 4px 2px;fon
 .up{color:var(--good)}.down{color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:12px;color:var(--muted);font-weight:500;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
-td{padding:9px 4px;border-bottom:1px solid var(--line);font-size:15px}
+td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right}
+tr.skip td{color:var(--muted)}
+/* week list */
+details.week{padding:0}
+details.week summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;cursor:pointer;min-height:48px}
+details.week summary::-webkit-details-marker{display:none}
+details.week summary::after{content:'›';color:var(--muted);font-size:20px;transition:transform .15s}
+details.week[open] summary::after{transform:rotate(90deg)}
+details.week .list{padding:0 14px 6px}
+.status{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;color:transparent}
+.status.ok{background:var(--good);border-color:var(--good);color:#fff}
+.status.today{border-color:var(--accent)}
 /* logger */
-.ex{border:2px solid transparent;transition:border-color .15s}
-.ex.done{border-color:var(--good)}
-.ex-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
-.ex-name{font-weight:600;font-size:17px}
-.check{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;color:transparent}
-.ex.done .check{background:var(--good);border-color:var(--good);color:#fff}
-.ex-inputs{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
-.stepper{display:flex;align-items:center;background:var(--input);border-radius:12px}
-.stepper button{width:44px;min-width:44px;height:48px;font-size:24px;color:var(--accent);font-weight:500}
-.stepper input{text-align:center;font-size:20px;font-weight:600;background:transparent;padding:6px 0;min-height:48px;font-variant-numeric:tabular-nums}
-.ex-foot{margin-top:8px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;min-height:20px}
-.actionbar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:10px;z-index:5}
-.actionbar .inner{max-width:608px;margin:0 auto;display:flex;gap:10px;width:100%}
+.ex{border:2px solid transparent;transition:border-color .15s;padding:14px 12px}
+.ex.alldone{border-color:var(--good)}
+.ex-name{font-weight:700;font-size:18px;line-height:1.2}
+.note{background:var(--input);border-radius:10px;padding:8px 10px;font-size:14px;margin:8px 0 6px;white-space:pre-wrap}
+.note::before{content:'Program note';display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.last{margin:6px 0 4px;color:var(--muted)}
+.last b{color:var(--text);font-weight:600}
+.set{padding:9px 0 8px;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.set-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;margin-bottom:6px}
+.set-n{font-weight:700;min-width:16px}
+.set-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:2px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.wu .set-lbl{background:var(--input);color:var(--muted)}
+.tgt b{font-weight:600}
+.lastset{color:var(--muted);margin-left:auto}
+.set-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;align-items:center}
+.set-in input{text-align:center;font-size:17px;font-weight:600;padding:8px 2px;font-variant-numeric:tabular-nums}
+.set-in.hdr{font-size:11px;color:var(--muted);font-weight:600;text-align:center;margin:8px 0 -2px;text-transform:uppercase;letter-spacing:.03em}
+.check{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--ph)}
+.set.done .check{background:var(--good);border-color:var(--good);color:#fff}
+.set.done input[data-af]{background:var(--good-soft)}
+.set-note{font-size:13px;color:var(--muted);margin-top:5px;font-style:italic}
+.tedit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:6px}
+.tedit input{font-size:16px;padding:6px 4px;text-align:center;min-height:38px;background:var(--accent-soft)}
+.tedit .iconbtn{width:44px;height:38px}
+.ex-foot{margin-top:10px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:20px}
+.actionbar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);z-index:5}
+.actionbar .inner{max-width:612px;margin:0 auto;display:flex;gap:10px;align-items:center}
+/* template editor */
+.tset{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 40px;gap:6px;align-items:center;margin-bottom:6px}
+.tset input{text-align:center;padding:7px 3px;min-height:40px}
+.tset.hdr{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;text-align:center;margin-bottom:2px}
 /* tabs */
 #tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 #tabs button{flex:1;padding:7px 0 5px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:500;min-height:50px}
@@ -91,9 +126,11 @@ td.r,th.r{text-align:right}
 #toast.err{background:var(--bad)}
 .addrow{display:flex;gap:8px;margin-top:4px}
 .addrow input{flex:1}
-.iconbtn{width:40px;height:40px;border-radius:10px;background:var(--input);display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.iconbtn{width:40px;height:40px;border-radius:10px;background:var(--input);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
 .iconbtn.del{color:var(--bad)}
 .iconbtn:disabled{opacity:.3}
+.exblock{padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.exblock:last-child{border-bottom:0;margin-bottom:0}
 </style>
 </head>
 <body>
@@ -106,55 +143,362 @@ td.r,th.r{text-align:right}
 </nav>
 <div id="toast"></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
+<input type="file" id="importProgram" accept=".csv,text/csv,text/plain" hidden>
+<script type="text/plain" id="programCsv">Week,Day,Exercise,Sets × Reps,Load (lb),RPE,Notes,Actual (log)
+W1 · Dec 7,Mon · Upper 1 (strength),BB bench: top set,1 × 5,190,7,Pause each rep on the chest briefly. Rest 3–4 min.,
+W1 · Dec 7,Mon · Upper 1 (strength),BB bench: backoffs,2 × 5,175,6–7,Top set went 1+ RPE over? Drop backoffs 5–10 lb.,
+W1 · Dec 7,Mon · Upper 1 (strength),Iso-lateral low row,3 × 6–8,60/side,7,Upper-back thickness. Pause 1 s at the chest.,
+W1 · Dec 7,Mon · Upper 1 (strength),Weighted dips,2 × 6–10,70,7,Lean slightly forward. Stop shy of failure: triceps are already strong.,
+W1 · Dec 7,Mon · Upper 1 (strength),Iso-lateral row,3 × 8–12,110,7,Elbows out about 45° to bias the upper back.,
+W1 · Dec 7,Mon · Upper 1 (strength),Cable lateral raise,3 × 12–15,12.5,8,Side delts. Superset with face pulls.,
+W1 · Dec 7,Mon · Upper 1 (strength),Face pull,2 × 15,45,8,Upper-back detail. Squeeze rear delts and traps at the end.,
+W1 · Dec 7,Mon · Upper 1 (strength),Incline DB curl,3 × 10–12,by RPE,8,"Weak point #1. Full stretch at the bottom, no swinging.",
+W1 · Dec 7,Tue · Lower 1 (squat),BB squat: top set,1 × 5,205,7,"Film it. Same depth, brace and bar path every rep. Rest 3–4 min.",
+W1 · Dec 7,Tue · Lower 1 (squat),BB squat: backoffs,2 × 5,185,6,,
+W1 · Dec 7,Tue · Lower 1 (squat),Leg press,2 × 8–10,by RPE,7,Quad volume without squat fatigue. Full ROM.,
+W1 · Dec 7,Tue · Lower 1 (squat),Leg curl,3 × 10–12,110,8,,
+W1 · Dec 7,Tue · Lower 1 (squat),Leg extension,2 × 12–15,160,8,,
+W1 · Dec 7,Tue · Lower 1 (squat),Calf raise,2 × 10–15,200,8,2-s pause at the bottom.,
+W1 · Dec 7,Tue · Lower 1 (squat),Cable crunch,2 × 10–15,50,8,,
+W1 · Dec 7,Thu · Upper 2 (hypertrophy),BB bench,3 × 8,165,6–7,"Same weight all sets. Set 1 at the low end, last set at the top. Rest 2–3 min.",
+W1 · Dec 7,Thu · Upper 2 (hypertrophy),Weighted pull-up,3 × 6–10,25,7,Full dead hang to chin over bar.,
+W1 · Dec 7,Thu · Upper 2 (hypertrophy),Incline DB bench,2 × 8–10,65,7,Leave 2 in the tank: bench was the first lift.,
+W1 · Dec 7,Thu · Upper 2 (hypertrophy),MTS row,3 × 8–12,85,7,"Upper back. Drive elbows back, 1-s squeeze.",
+W1 · Dec 7,Thu · Upper 2 (hypertrophy),Cable rear-delt fly,3 × 15,by RPE,8,Superset with cable laterals.,
+W1 · Dec 7,Thu · Upper 2 (hypertrophy),Cable lateral raise,2 × 12–15,12.5,8,,
+W1 · Dec 7,Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,3 × 8–12,60,8,"Weak point #1. 2-s lowering, no bounce at the bottom.",
+W1 · Dec 7,Thu · Upper 2 (hypertrophy),Standing hammer curl,2 × 10–12,35,8,Brachialis: makes the arm look thicker.,
+W1 · Dec 7,Fri · Lower 2 (deadlift),Deadlift: top set,1 × 5,235,6–7,"Conventional. Reset each rep, no touch-and-go. Rest 3–4 min.",
+W1 · Dec 7,Fri · Lower 2 (deadlift),Deadlift: backoff,1 × 5,215,6,,
+W1 · Dec 7,Fri · Lower 2 (deadlift),Paused squat (skill),3 × 3,155,5–6,"2-s pause in the hole. Practice, not training: it should feel easy.",
+W1 · Dec 7,Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",2 × 8–12,3 plates + 25,7,Main quad builder this day. Stop at RPE 8: no grinding.,
+W1 · Dec 7,Fri · Lower 2 (deadlift),Leg curl,2 × 10–12,110,8,,
+W1 · Dec 7,Fri · Lower 2 (deadlift),Adductor machine,2 × 10–12,100,8,Helps squat stability out of the hole.,
+W1 · Dec 7,Fri · Lower 2 (deadlift),Calf raise,2 × 10–15,200,8,,
+W1 · Dec 7,Fri · Lower 2 (deadlift),Standing BB curl,2 × 8–10,60,8,Biceps 3x/week. Short and done.,
+W2 · Dec 14,Mon · Upper 1 (strength),BB bench: top set,1 × 5,195,7–8,,
+W2 · Dec 14,Mon · Upper 1 (strength),BB bench: backoffs,2 × 5,180,7,,
+W2 · Dec 14,Mon · Upper 1 (strength),Iso-lateral low row,3 × 6–8,"last wk, +5 if earned",8,,
+W2 · Dec 14,Mon · Upper 1 (strength),Weighted dips,2 × 6–10,"last wk, +5 if earned",8,,
+W2 · Dec 14,Mon · Upper 1 (strength),Iso-lateral row,3 × 8–12,"last wk, +5 if earned",8,,
+W2 · Dec 14,Mon · Upper 1 (strength),Cable lateral raise,3 × 12–15,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Mon · Upper 1 (strength),Face pull,2 × 15,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Mon · Upper 1 (strength),Incline DB curl,3 × 10–12,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Tue · Lower 1 (squat),BB squat: top set,1 × 5,210,7,,
+W2 · Dec 14,Tue · Lower 1 (squat),BB squat: backoffs,2 × 5,190,6–7,,
+W2 · Dec 14,Tue · Lower 1 (squat),Leg press,2 × 8–10,"last wk, +5 if earned",8,,
+W2 · Dec 14,Tue · Lower 1 (squat),Leg curl,3 × 10–12,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Tue · Lower 1 (squat),Leg extension,2 × 12–15,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Tue · Lower 1 (squat),Calf raise,2 × 10–15,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Tue · Lower 1 (squat),Cable crunch,2 × 10–15,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Thu · Upper 2 (hypertrophy),BB bench,3 × 8,170,7,,
+W2 · Dec 14,Thu · Upper 2 (hypertrophy),Weighted pull-up,3 × 6–10,"last wk, +5 if earned",8,,
+W2 · Dec 14,Thu · Upper 2 (hypertrophy),Incline DB bench,2 × 8–10,"last wk, +5 if earned",8,,
+W2 · Dec 14,Thu · Upper 2 (hypertrophy),MTS row,3 × 8–12,"last wk, +5 if earned",8,,
+W2 · Dec 14,Thu · Upper 2 (hypertrophy),Cable rear-delt fly,3 × 15,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Thu · Upper 2 (hypertrophy),Cable lateral raise,2 × 12–15,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,3 × 8–12,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Thu · Upper 2 (hypertrophy),Standing hammer curl,2 × 10–12,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Fri · Lower 2 (deadlift),Deadlift: top set,1 × 5,245,7,,
+W2 · Dec 14,Fri · Lower 2 (deadlift),Deadlift: backoff,1 × 5,225,6–7,,
+W2 · Dec 14,Fri · Lower 2 (deadlift),Paused squat (skill),3 × 3,160,5–6,,
+W2 · Dec 14,Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",2 × 8–12,"last wk, +5 if earned",8,,
+W2 · Dec 14,Fri · Lower 2 (deadlift),Leg curl,2 × 10–12,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Fri · Lower 2 (deadlift),Adductor machine,2 × 10–12,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Fri · Lower 2 (deadlift),Calf raise,2 × 10–15,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Fri · Lower 2 (deadlift),Standing BB curl,2 × 8–10,"last wk, +5 if earned",8–9,,
+W2 · Dec 14,Sat · Arms + back (optional),Lat pulldown,3 × 10–12,130,8,Optional: do it when you have a 5th day (break weeks). Low fatigue.,
+W2 · Dec 14,Sat · Arms + back (optional),Iso-lateral row,2 × 10–12,100,8,Lighter than Mon. Chase the squeeze.,
+W2 · Dec 14,Sat · Arms + back (optional),Standing BB curl,3 × 8–10,60,8–9,Biceps first while fresh.,
+W2 · Dec 14,Sat · Arms + back (optional),Incline DB curl,2 × 12,by RPE,8–9,,
+W2 · Dec 14,Sat · Arms + back (optional),Cable lateral raise,3 × 15,12.5,8–9,,
+W2 · Dec 14,Sat · Arms + back (optional),Face pull,2 × 15,45,8–9,,
+W2 · Dec 14,Sat · Arms + back (optional),Cable triceps pushdown,2 × 10–12,70,8–9,Maintenance only.,
+W3 · Dec 21,Mon · Upper 1 (strength),BB bench: top set,1 × 4,200,8,,
+W3 · Dec 21,Mon · Upper 1 (strength),BB bench: backoffs,2 × 5,180,7,,
+W3 · Dec 21,Mon · Upper 1 (strength),Iso-lateral low row,3 × 6–8,"last wk, +5 if earned",8,,
+W3 · Dec 21,Mon · Upper 1 (strength),Weighted dips,2 × 6–10,"last wk, +5 if earned",8,,
+W3 · Dec 21,Mon · Upper 1 (strength),Iso-lateral row,3 × 8–12,"last wk, +5 if earned",8,,
+W3 · Dec 21,Mon · Upper 1 (strength),Cable lateral raise,3 × 12–15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Mon · Upper 1 (strength),Face pull,2 × 15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Mon · Upper 1 (strength),Incline DB curl,3 × 10–12,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Tue · Lower 1 (squat),BB squat: top set,1 × 5,220,7.5,,
+W3 · Dec 21,Tue · Lower 1 (squat),BB squat: backoffs,2 × 5,195,7,,
+W3 · Dec 21,Tue · Lower 1 (squat),Leg press,2 × 8–10,"last wk, +5 if earned",8,,
+W3 · Dec 21,Tue · Lower 1 (squat),Leg curl,3 × 10–12,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Tue · Lower 1 (squat),Leg extension,2 × 12–15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Tue · Lower 1 (squat),Calf raise,2 × 10–15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Tue · Lower 1 (squat),Cable crunch,2 × 10–15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Thu · Upper 2 (hypertrophy),BB bench,3 × 8,175,7–8,,
+W3 · Dec 21,Thu · Upper 2 (hypertrophy),Weighted pull-up,3 × 6–10,"last wk, +5 if earned",8,,
+W3 · Dec 21,Thu · Upper 2 (hypertrophy),Incline DB bench,2 × 8–10,"last wk, +5 if earned",8,,
+W3 · Dec 21,Thu · Upper 2 (hypertrophy),MTS row,3 × 8–12,"last wk, +5 if earned",8,,
+W3 · Dec 21,Thu · Upper 2 (hypertrophy),Cable rear-delt fly,3 × 15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Thu · Upper 2 (hypertrophy),Cable lateral raise,2 × 12–15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,3 × 8–12,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Thu · Upper 2 (hypertrophy),Standing hammer curl,2 × 10–12,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Fri · Lower 2 (deadlift),Deadlift: top set,1 × 5,255,7.5,,
+W3 · Dec 21,Fri · Lower 2 (deadlift),Deadlift: backoff,1 × 5,230,7,,
+W3 · Dec 21,Fri · Lower 2 (deadlift),Paused squat (skill),3 × 3,165,5–6,,
+W3 · Dec 21,Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",2 × 8–12,"last wk, +5 if earned",8,,
+W3 · Dec 21,Fri · Lower 2 (deadlift),Leg curl,2 × 10–12,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Fri · Lower 2 (deadlift),Adductor machine,2 × 10–12,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Fri · Lower 2 (deadlift),Calf raise,2 × 10–15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Fri · Lower 2 (deadlift),Standing BB curl,2 × 8–10,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Sat · Arms + back (optional),Lat pulldown,3 × 10–12,"last wk, +5 if earned",8,,
+W3 · Dec 21,Sat · Arms + back (optional),Iso-lateral row,2 × 10–12,"last wk, +5 if earned",8,,
+W3 · Dec 21,Sat · Arms + back (optional),Standing BB curl,3 × 8–10,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Sat · Arms + back (optional),Incline DB curl,2 × 12,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Sat · Arms + back (optional),Cable lateral raise,3 × 15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Sat · Arms + back (optional),Face pull,2 × 15,"last wk, +5 if earned",8–9,,
+W3 · Dec 21,Sat · Arms + back (optional),Cable triceps pushdown,2 × 10–12,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Mon · Upper 1 (strength),BB bench: top set,1 × 4,205,8–9,,
+W4 · Dec 28,Mon · Upper 1 (strength),BB bench: backoffs,2 × 5,185,7–8,,
+W4 · Dec 28,Mon · Upper 1 (strength),Iso-lateral low row,3 × 6–8,"last wk, +5 if earned",8,,
+W4 · Dec 28,Mon · Upper 1 (strength),Weighted dips,2 × 6–10,"last wk, +5 if earned",8,,
+W4 · Dec 28,Mon · Upper 1 (strength),Iso-lateral row,3 × 8–12,"last wk, +5 if earned",8,,
+W4 · Dec 28,Mon · Upper 1 (strength),Cable lateral raise,3 × 12–15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Mon · Upper 1 (strength),Face pull,2 × 15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Mon · Upper 1 (strength),Incline DB curl,3 × 10–12,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Tue · Lower 1 (squat),BB squat: top set,1 × 4,230,8,,
+W4 · Dec 28,Tue · Lower 1 (squat),BB squat: backoffs,2 × 5,205,7,,
+W4 · Dec 28,Tue · Lower 1 (squat),Leg press,2 × 8–10,"last wk, +5 if earned",8,,
+W4 · Dec 28,Tue · Lower 1 (squat),Leg curl,3 × 10–12,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Tue · Lower 1 (squat),Leg extension,2 × 12–15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Tue · Lower 1 (squat),Calf raise,2 × 10–15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Tue · Lower 1 (squat),Cable crunch,2 × 10–15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Thu · Upper 2 (hypertrophy),BB bench,3 × 7,180,8,,
+W4 · Dec 28,Thu · Upper 2 (hypertrophy),Weighted pull-up,3 × 6–10,"last wk, +5 if earned",8,,
+W4 · Dec 28,Thu · Upper 2 (hypertrophy),Incline DB bench,2 × 8–10,"last wk, +5 if earned",8,,
+W4 · Dec 28,Thu · Upper 2 (hypertrophy),MTS row,3 × 8–12,"last wk, +5 if earned",8,,
+W4 · Dec 28,Thu · Upper 2 (hypertrophy),Cable rear-delt fly,3 × 15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Thu · Upper 2 (hypertrophy),Cable lateral raise,2 × 12–15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,3 × 8–12,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Thu · Upper 2 (hypertrophy),Standing hammer curl,2 × 10–12,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Fri · Lower 2 (deadlift),Deadlift: top set,1 × 4,265,8,,
+W4 · Dec 28,Fri · Lower 2 (deadlift),Deadlift: backoff,1 × 5,235,7,,
+W4 · Dec 28,Fri · Lower 2 (deadlift),Paused squat (skill),3 × 3,170,5–6,,
+W4 · Dec 28,Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",2 × 8–12,"last wk, +5 if earned",8,,
+W4 · Dec 28,Fri · Lower 2 (deadlift),Leg curl,2 × 10–12,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Fri · Lower 2 (deadlift),Adductor machine,2 × 10–12,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Fri · Lower 2 (deadlift),Calf raise,2 × 10–15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Fri · Lower 2 (deadlift),Standing BB curl,2 × 8–10,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Sat · Arms + back (optional),Lat pulldown,3 × 10–12,"last wk, +5 if earned",8,,
+W4 · Dec 28,Sat · Arms + back (optional),Iso-lateral row,2 × 10–12,"last wk, +5 if earned",8,,
+W4 · Dec 28,Sat · Arms + back (optional),Standing BB curl,3 × 8–10,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Sat · Arms + back (optional),Incline DB curl,2 × 12,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Sat · Arms + back (optional),Cable lateral raise,3 × 15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Sat · Arms + back (optional),Face pull,2 × 15,"last wk, +5 if earned",8–9,,
+W4 · Dec 28,Sat · Arms + back (optional),Cable triceps pushdown,2 × 10–12,"last wk, +5 if earned",8–9,,
+W5 · Jan 4 (deload),Mon · Upper 1 (strength),BB bench: top set,1 × 3,180,6,Deload: crisp and fast.,
+W5 · Jan 4 (deload),Mon · Upper 1 (strength),BB bench: backoffs,2 × 5,160,5,,
+W5 · Jan 4 (deload),Mon · Upper 1 (strength),Iso-lateral low row,2 × 6–8,same as last wk,6,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Mon · Upper 1 (strength),Weighted dips,1 × 6–10,same as last wk,6,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Mon · Upper 1 (strength),Iso-lateral row,2 × 8–12,same as last wk,6,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Mon · Upper 1 (strength),Cable lateral raise,2 × 12–15,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Mon · Upper 1 (strength),Face pull,1 × 15,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Mon · Upper 1 (strength),Incline DB curl,2 × 10–12,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Tue · Lower 1 (squat),BB squat: backoffs,2 × 5,185,5,Deload: practice only.,
+W5 · Jan 4 (deload),Tue · Lower 1 (squat),Leg press,1 × 8–10,same as last wk,6,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Tue · Lower 1 (squat),Leg curl,2 × 10–12,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Tue · Lower 1 (squat),Leg extension,1 × 12–15,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Tue · Lower 1 (squat),Calf raise,1 × 10–15,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Tue · Lower 1 (squat),Cable crunch,1 × 10–15,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Thu · Upper 2 (hypertrophy),BB bench,2 × 8,155,5,,
+W5 · Jan 4 (deload),Thu · Upper 2 (hypertrophy),Weighted pull-up,2 × 6–10,same as last wk,6,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Thu · Upper 2 (hypertrophy),Incline DB bench,1 × 8–10,same as last wk,6,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Thu · Upper 2 (hypertrophy),MTS row,2 × 8–12,same as last wk,6,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Thu · Upper 2 (hypertrophy),Cable rear-delt fly,2 × 15,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Thu · Upper 2 (hypertrophy),Cable lateral raise,1 × 12–15,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,2 × 8–12,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Thu · Upper 2 (hypertrophy),Standing hammer curl,1 × 10–12,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Fri · Lower 2 (deadlift),Deadlift: top set,1 × 5,225,5,"Deload: one set, then move on.",
+W5 · Jan 4 (deload),Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",1 × 8–12,same as last wk,6,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Fri · Lower 2 (deadlift),Leg curl,1 × 10–12,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Fri · Lower 2 (deadlift),Adductor machine,1 × 10–12,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Fri · Lower 2 (deadlift),Calf raise,1 × 10–15,same as last wk,6–7,"Deload: easy, half the sets.",
+W5 · Jan 4 (deload),Fri · Lower 2 (deadlift),Standing BB curl,1 × 8–10,same as last wk,6–7,"Deload: easy, half the sets.",
+W6 · Jan 11,Mon · Upper 1 (strength),BB bench: top set,1 × 3,210,8,,
+W6 · Jan 11,Mon · Upper 1 (strength),BB bench: backoffs,2 × 4,190,7,,
+W6 · Jan 11,Mon · Upper 1 (strength),Iso-lateral low row,3 × 6–8,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Mon · Upper 1 (strength),Weighted dips,2 × 6–10,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Mon · Upper 1 (strength),Iso-lateral row,3 × 8–12,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Mon · Upper 1 (strength),Cable lateral raise,3 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Mon · Upper 1 (strength),Face pull,2 × 15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Mon · Upper 1 (strength),Incline DB curl,3 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Tue · Lower 1 (squat),BB squat: top set,1 × 4,240,8,,
+W6 · Jan 11,Tue · Lower 1 (squat),BB squat: backoffs,2 × 4,215,7,,
+W6 · Jan 11,Tue · Lower 1 (squat),Leg press,2 × 8–10,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Tue · Lower 1 (squat),Leg curl,3 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Tue · Lower 1 (squat),Leg extension,2 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Tue · Lower 1 (squat),Calf raise,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Tue · Lower 1 (squat),Cable crunch,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Thu · Upper 2 (hypertrophy),BB bench,3 × 6,175,7,,
+W6 · Jan 11,Thu · Upper 2 (hypertrophy),Weighted pull-up,3 × 6–10,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Thu · Upper 2 (hypertrophy),Incline DB bench,2 × 8–10,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Thu · Upper 2 (hypertrophy),MTS row,3 × 8–12,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Thu · Upper 2 (hypertrophy),Cable rear-delt fly,3 × 15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Thu · Upper 2 (hypertrophy),Cable lateral raise,2 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,3 × 8–12,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Thu · Upper 2 (hypertrophy),Standing hammer curl,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Fri · Lower 2 (deadlift),Deadlift: top set,1 × 3,275,7.5–8,,
+W6 · Jan 11,Fri · Lower 2 (deadlift),Deadlift: backoff,1 × 5,245,7,,
+W6 · Jan 11,Fri · Lower 2 (deadlift),Paused squat (skill),3 × 3,175,5–6,,
+W6 · Jan 11,Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",2 × 8–12,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Fri · Lower 2 (deadlift),Leg curl,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Fri · Lower 2 (deadlift),Adductor machine,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Fri · Lower 2 (deadlift),Calf raise,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Fri · Lower 2 (deadlift),Standing BB curl,2 × 8–10,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Sat · Arms + back (optional),Lat pulldown,3 × 10–12,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Sat · Arms + back (optional),Iso-lateral row,2 × 10–12,"last wk, +5 if earned",8–9,,
+W6 · Jan 11,Sat · Arms + back (optional),Standing BB curl,3 × 8–10,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Sat · Arms + back (optional),Incline DB curl,2 × 12,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Sat · Arms + back (optional),Cable lateral raise,3 × 15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Sat · Arms + back (optional),Face pull,2 × 15,"last wk, +5 if earned",9–10 last set,,
+W6 · Jan 11,Sat · Arms + back (optional),Cable triceps pushdown,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Mon · Upper 1 (strength),BB bench: top set,1 × 3,215,8–8.5,,
+W7 · Jan 18,Mon · Upper 1 (strength),BB bench: backoffs,2 × 4,195,7–8,,
+W7 · Jan 18,Mon · Upper 1 (strength),Iso-lateral low row,3 × 6–8,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Mon · Upper 1 (strength),Weighted dips,2 × 6–10,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Mon · Upper 1 (strength),Iso-lateral row,3 × 8–12,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Mon · Upper 1 (strength),Cable lateral raise,3 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Mon · Upper 1 (strength),Face pull,2 × 15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Mon · Upper 1 (strength),Incline DB curl,3 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Tue · Lower 1 (squat),BB squat: top set,1 × 3,250,8,,
+W7 · Jan 18,Tue · Lower 1 (squat),BB squat: backoffs,2 × 4,220,7,,
+W7 · Jan 18,Tue · Lower 1 (squat),Leg press,2 × 8–10,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Tue · Lower 1 (squat),Leg curl,3 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Tue · Lower 1 (squat),Leg extension,2 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Tue · Lower 1 (squat),Calf raise,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Tue · Lower 1 (squat),Cable crunch,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Thu · Upper 2 (hypertrophy),BB bench,3 × 6,180,7–8,,
+W7 · Jan 18,Thu · Upper 2 (hypertrophy),Weighted pull-up,3 × 6–10,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Thu · Upper 2 (hypertrophy),Incline DB bench,2 × 8–10,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Thu · Upper 2 (hypertrophy),MTS row,3 × 8–12,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Thu · Upper 2 (hypertrophy),Cable rear-delt fly,3 × 15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Thu · Upper 2 (hypertrophy),Cable lateral raise,2 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,3 × 8–12,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Thu · Upper 2 (hypertrophy),Standing hammer curl,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Fri · Lower 2 (deadlift),Deadlift: top set,1 × 3,285,8,,
+W7 · Jan 18,Fri · Lower 2 (deadlift),Deadlift: backoff,1 × 4,255,7–8,,
+W7 · Jan 18,Fri · Lower 2 (deadlift),Paused squat (skill),3 × 3,180,5–6,,
+W7 · Jan 18,Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",2 × 8–12,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Fri · Lower 2 (deadlift),Leg curl,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Fri · Lower 2 (deadlift),Adductor machine,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Fri · Lower 2 (deadlift),Calf raise,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Fri · Lower 2 (deadlift),Standing BB curl,2 × 8–10,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Sat · Arms + back (optional),Lat pulldown,3 × 10–12,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Sat · Arms + back (optional),Iso-lateral row,2 × 10–12,"last wk, +5 if earned",8–9,,
+W7 · Jan 18,Sat · Arms + back (optional),Standing BB curl,3 × 8–10,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Sat · Arms + back (optional),Incline DB curl,2 × 12,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Sat · Arms + back (optional),Cable lateral raise,3 × 15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Sat · Arms + back (optional),Face pull,2 × 15,"last wk, +5 if earned",9–10 last set,,
+W7 · Jan 18,Sat · Arms + back (optional),Cable triceps pushdown,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Mon · Upper 1 (strength),BB bench: top set,1 × 2,220,8.5,,
+W8 · Jan 25,Mon · Upper 1 (strength),BB bench: backoffs,2 × 3,200,7–8,,
+W8 · Jan 25,Mon · Upper 1 (strength),Iso-lateral low row,3 × 6–8,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Mon · Upper 1 (strength),Weighted dips,2 × 6–10,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Mon · Upper 1 (strength),Iso-lateral row,3 × 8–12,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Mon · Upper 1 (strength),Cable lateral raise,3 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Mon · Upper 1 (strength),Face pull,2 × 15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Mon · Upper 1 (strength),Incline DB curl,3 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Tue · Lower 1 (squat),BB squat: top set,1 × 3,255,8.5,,
+W8 · Jan 25,Tue · Lower 1 (squat),BB squat: backoffs,2 × 3,230,7–8,,
+W8 · Jan 25,Tue · Lower 1 (squat),Leg press,2 × 8–10,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Tue · Lower 1 (squat),Leg curl,3 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Tue · Lower 1 (squat),Leg extension,2 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Tue · Lower 1 (squat),Calf raise,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Tue · Lower 1 (squat),Cable crunch,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Thu · Upper 2 (hypertrophy),BB bench,3 × 6,185,8,,
+W8 · Jan 25,Thu · Upper 2 (hypertrophy),Weighted pull-up,3 × 6–10,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Thu · Upper 2 (hypertrophy),Incline DB bench,2 × 8–10,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Thu · Upper 2 (hypertrophy),MTS row,3 × 8–12,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Thu · Upper 2 (hypertrophy),Cable rear-delt fly,3 × 15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Thu · Upper 2 (hypertrophy),Cable lateral raise,2 × 12–15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,3 × 8–12,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Thu · Upper 2 (hypertrophy),Standing hammer curl,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Fri · Lower 2 (deadlift),Deadlift: top set,1 × 2,295,8.5,,
+W8 · Jan 25,Fri · Lower 2 (deadlift),Deadlift: backoff,1 × 3,260,7–8,,
+W8 · Jan 25,Fri · Lower 2 (deadlift),Paused squat (skill),3 × 3,185,5–6,,
+W8 · Jan 25,Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",2 × 8–12,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Fri · Lower 2 (deadlift),Leg curl,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Fri · Lower 2 (deadlift),Adductor machine,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Fri · Lower 2 (deadlift),Calf raise,2 × 10–15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Fri · Lower 2 (deadlift),Standing BB curl,2 × 8–10,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Sat · Arms + back (optional),Lat pulldown,3 × 10–12,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Sat · Arms + back (optional),Iso-lateral row,2 × 10–12,"last wk, +5 if earned",8–9,,
+W8 · Jan 25,Sat · Arms + back (optional),Standing BB curl,3 × 8–10,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Sat · Arms + back (optional),Incline DB curl,2 × 12,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Sat · Arms + back (optional),Cable lateral raise,3 × 15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Sat · Arms + back (optional),Face pull,2 × 15,"last wk, +5 if earned",9–10 last set,,
+W8 · Jan 25,Sat · Arms + back (optional),Cable triceps pushdown,2 × 10–12,"last wk, +5 if earned",9–10 last set,,
+W9 · Feb 1 (peak),Mon · Upper 1 (strength),BB bench: top set,1 × 1,225,8,Peak single. RPE ≤7 means 240 is on the table.,
+W9 · Feb 1 (peak),Mon · Upper 1 (strength),BB bench: backoffs,2 × 3,195,7,,
+W9 · Feb 1 (peak),Mon · Upper 1 (strength),Iso-lateral low row,2 × 6–8,same as last wk,7,,
+W9 · Feb 1 (peak),Mon · Upper 1 (strength),Weighted dips,1 × 6–10,same as last wk,7,,
+W9 · Feb 1 (peak),Mon · Upper 1 (strength),Iso-lateral row,2 × 8–12,same as last wk,7,,
+W9 · Feb 1 (peak),Mon · Upper 1 (strength),Cable lateral raise,2 × 12–15,same as last wk,8,,
+W9 · Feb 1 (peak),Mon · Upper 1 (strength),Face pull,1 × 15,same as last wk,8,,
+W9 · Feb 1 (peak),Mon · Upper 1 (strength),Incline DB curl,2 × 10–12,same as last wk,8,,
+W9 · Feb 1 (peak),Tue · Lower 1 (squat),BB squat: top set,1 × 1,260,8,Peak single. Clean and fast means 280+ is realistic.,
+W9 · Feb 1 (peak),Tue · Lower 1 (squat),BB squat: backoffs,2 × 3,225,6–7,,
+W9 · Feb 1 (peak),Tue · Lower 1 (squat),Leg press,1 × 8–10,same as last wk,7,,
+W9 · Feb 1 (peak),Tue · Lower 1 (squat),Leg curl,2 × 10–12,same as last wk,8,,
+W9 · Feb 1 (peak),Tue · Lower 1 (squat),Leg extension,1 × 12–15,same as last wk,8,,
+W9 · Feb 1 (peak),Tue · Lower 1 (squat),Calf raise,1 × 10–15,same as last wk,8,,
+W9 · Feb 1 (peak),Tue · Lower 1 (squat),Cable crunch,1 × 10–15,same as last wk,8,,
+W9 · Feb 1 (peak),Thu · Upper 2 (hypertrophy),BB bench,2 × 5,175,6,,
+W9 · Feb 1 (peak),Thu · Upper 2 (hypertrophy),Weighted pull-up,2 × 6–10,same as last wk,7,,
+W9 · Feb 1 (peak),Thu · Upper 2 (hypertrophy),Incline DB bench,1 × 8–10,same as last wk,7,,
+W9 · Feb 1 (peak),Thu · Upper 2 (hypertrophy),MTS row,2 × 8–12,same as last wk,7,,
+W9 · Feb 1 (peak),Thu · Upper 2 (hypertrophy),Cable rear-delt fly,2 × 15,same as last wk,8,,
+W9 · Feb 1 (peak),Thu · Upper 2 (hypertrophy),Cable lateral raise,1 × 12–15,same as last wk,8,,
+W9 · Feb 1 (peak),Thu · Upper 2 (hypertrophy),EZ-bar preacher curl,2 × 8–12,same as last wk,8,,
+W9 · Feb 1 (peak),Thu · Upper 2 (hypertrophy),Standing hammer curl,1 × 10–12,same as last wk,8,,
+W9 · Feb 1 (peak),Fri · Lower 2 (deadlift),Deadlift: top set,1 × 1,285,7,Opener practice. Should fly.,
+W9 · Feb 1 (peak),Fri · Lower 2 (deadlift),Paused squat (skill),2 × 3,165,5–6,,
+W9 · Feb 1 (peak),Fri · Lower 2 (deadlift),"V squat (or hinge leg press, quad focus)",1 × 8–12,same as last wk,7,,
+W9 · Feb 1 (peak),Fri · Lower 2 (deadlift),Leg curl,1 × 10–12,same as last wk,8,,
+W9 · Feb 1 (peak),Fri · Lower 2 (deadlift),Adductor machine,1 × 10–12,same as last wk,8,,
+W9 · Feb 1 (peak),Fri · Lower 2 (deadlift),Calf raise,1 × 10–15,same as last wk,8,,
+W9 · Feb 1 (peak),Fri · Lower 2 (deadlift),Standing BB curl,1 × 8–10,same as last wk,8,,
+W10 · Feb 8 (test),Mon · BENCH TEST,Bench: warm-up / attempt,1 × 10,45,—,,
+W10 · Feb 8 (test),Mon · BENCH TEST,Bench: warm-up / attempt,1 × 5,95,—,,
+W10 · Feb 8 (test),Mon · BENCH TEST,Bench: warm-up / attempt,1 × 3,135,—,,
+W10 · Feb 8 (test),Mon · BENCH TEST,Bench: warm-up / attempt,1 × 2,165,5,,
+W10 · Feb 8 (test),Mon · BENCH TEST,Bench: warm-up / attempt,1 × 1,185,6,Rest 3 min from here.,
+W10 · Feb 8 (test),Mon · BENCH TEST,Bench: warm-up / attempt,1 × 1,205,7,Opener. Rest 4 min.,
+W10 · Feb 8 (test),Mon · BENCH TEST,Bench: warm-up / attempt,1 × 1,225,8–8.5,"If 205 was RPE 8+, take 220. Rest 5 min.",
+W10 · Feb 8 (test),Mon · BENCH TEST,Bench: warm-up / attempt,1 × 1,235–240,9–10,240 only if 225 moved fast (≤8). Spotter.,
+W10 · Feb 8 (test),Mon · BENCH TEST,Iso-lateral row,2 × 10,light,7,,
+W10 · Feb 8 (test),Mon · BENCH TEST,Incline DB curl,2 × 12,light,8,,
+W10 · Feb 8 (test),Tue · SQUAT TEST,Squat: warm-up / attempt,1 × 5,135,—,,
+W10 · Feb 8 (test),Tue · SQUAT TEST,Squat: warm-up / attempt,1 × 3,185,—,,
+W10 · Feb 8 (test),Tue · SQUAT TEST,Squat: warm-up / attempt,1 × 2,215,5,,
+W10 · Feb 8 (test),Tue · SQUAT TEST,Squat: warm-up / attempt,1 × 1,235,6,Rest 3 min from here.,
+W10 · Feb 8 (test),Tue · SQUAT TEST,Squat: warm-up / attempt,1 × 1,250,7,Opener. Rest 4 min.,
+W10 · Feb 8 (test),Tue · SQUAT TEST,Squat: warm-up / attempt,1 × 1,265,8–8.5,"If 250 was RPE 8+, take 260. Rest 5 min.",
+W10 · Feb 8 (test),Tue · SQUAT TEST,Squat: warm-up / attempt,1 × 1,275–285,9–10,Same depth as training. Safety pins set.,
+W10 · Feb 8 (test),Tue · SQUAT TEST,Leg extension,2 × 15,light,7,Then go home.,
+W10 · Feb 8 (test),Thu · Upper 2 (light),BB bench,2 × 5,155,5,Recovery work after the test.,
+W10 · Feb 8 (test),Thu · Upper 2 (light),Weighted pull-up,2 × 8,BW,7,,
+W10 · Feb 8 (test),Thu · Upper 2 (light),MTS row,2 × 10,last wk,7,,
+W10 · Feb 8 (test),Thu · Upper 2 (light),EZ-bar preacher curl,3 × 10,last wk,8,,
+W10 · Feb 8 (test),Thu · Upper 2 (light),Cable lateral raise,2 × 15,last wk,8,,
+W10 · Feb 8 (test),Fri · DEADLIFT TEST,Deadlift: warm-up / attempt,1 × 5,135,—,,
+W10 · Feb 8 (test),Fri · DEADLIFT TEST,Deadlift: warm-up / attempt,1 × 3,185,—,,
+W10 · Feb 8 (test),Fri · DEADLIFT TEST,Deadlift: warm-up / attempt,1 × 2,225,5,,
+W10 · Feb 8 (test),Fri · DEADLIFT TEST,Deadlift: warm-up / attempt,1 × 1,255,6,Rest 3 min from here.,
+W10 · Feb 8 (test),Fri · DEADLIFT TEST,Deadlift: warm-up / attempt,1 × 1,275,7,Opener. Rest 4 min.,
+W10 · Feb 8 (test),Fri · DEADLIFT TEST,Deadlift: warm-up / attempt,1 × 1,295,8–8.5,"If 275 was RPE 8+, take 290. Rest 5 min.",
+W10 · Feb 8 (test),Fri · DEADLIFT TEST,Deadlift: warm-up / attempt,1 × 1,305–315,9–10,Bulk ends here. Cut starts next week.,</script>
 <script>
 'use strict';
-/* ============ storage ============ */
+/* ================= basics ================= */
 const KEY = 'liftlog.v1', PREV_KEY = 'liftlog.beforeImport', CORRUPT_KEY = 'liftlog.unreadable';
+const DEFAULT_PROGRAM_NAME = 'Bulk Program · Dec 7 – Feb 12';
+const PROGRAM_CSV = document.getElementById('programCsv').textContent.trim();
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
-
-function defaultData() {
-  const names = ['Barbell Bench Press', 'Barbell Row', 'Overhead Press', 'Lat Pulldown',
-    'Incline Dumbbell Press', 'Seated Cable Row', 'Lateral Raise', 'Triceps Pushdown'];
-  const exercises = names.map(n => ({ id: uid(), name: n }));
-  return {
-    version: 1, exercises,
-    templates: [{ id: uid(), name: 'Upper 1', exerciseIds: exercises.map(e => e.id) }],
-    sessions: [], weights: [], draft: null,
-    settings: { unit: 'lb', step: 5, lastBackup: null }
-  };
-}
-function valid(d) {
-  return d && typeof d === 'object' && Array.isArray(d.exercises) && Array.isArray(d.templates)
-    && Array.isArray(d.sessions) && Array.isArray(d.weights);
-}
-function normalize(d) {
-  d.version = 1;
-  d.settings = Object.assign({ unit: 'lb', step: 5, lastBackup: null }, d.settings || {});
-  if (d.draft === undefined) d.draft = null;
-  d.exercises = d.exercises.filter(e => e && e.id && e.name);
-  d.templates = d.templates.filter(t => t && t.id).map(t => ({ ...t, exerciseIds: Array.isArray(t.exerciseIds) ? t.exerciseIds : [] }));
-  d.sessions = d.sessions.filter(s => s && s.id && s.date).map(s => ({ ...s, entries: Array.isArray(s.entries) ? s.entries : [] }));
-  d.weights = d.weights.filter(w => w && w.date && isFinite(w.weight));
-  return d;
-}
-function load() {
-  let raw = null;
-  try { raw = localStorage.getItem(KEY); } catch (e) {}
-  if (raw) {
-    try { const d = JSON.parse(raw); if (valid(d)) return normalize(d); } catch (e) {}
-    try { localStorage.setItem(CORRUPT_KEY, raw); } catch (e) {} // never silently overwrite unreadable data
-  }
-  return defaultData();
-}
-let D = load();
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(D)); return true; }
-  catch (e) { toast('Could not save. Storage may be full or blocked. Export a backup now.', true); return false; }
-}
-save();
-if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(() => {}); }
-
-/* ============ helpers ============ */
 const $ = s => document.querySelector(s);
 const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -165,53 +509,233 @@ const dayNum = s => { const [y, m, d] = s.split('-').map(Number); return Math.ro
 const fromDay = n => { const d = new Date(n * 864e5); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); };
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-function fmtDate(s, opts = {}) {
+function fmtDate(s, o = {}) {
   if (!s) return '';
   const [y, m, d] = s.split('-').map(Number);
-  const thisYear = new Date().getFullYear();
   let out = MON[m - 1] + ' ' + d;
-  if (opts.year || y !== thisYear) out += ', ' + y;
-  if (opts.dow) out = DOW[new Date(y, m - 1, d).getDay()] + ', ' + out;
+  if (o.year || y !== new Date().getFullYear()) out += ', ' + y;
+  if (o.dow) out = DOW[new Date(y, m - 1, d).getDay()] + ', ' + out;
   return out;
 }
+function relDay(s) { const n = dayNum(s) - dayNum(today()); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : fmtDate(s, { dow: true }); }
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : NaN; };
+const isNum = s => /^\s*\d+(\.\d+)?\s*$/.test(String(s ?? ''));
 const r1 = x => Math.round(x * 10) / 10;
-const fmtW = x => (Math.round(x * 10) / 10).toString();
-const unit = () => D.settings.unit || 'lb';
-// Epley estimated 1-rep max
-const e1rm = (w, r) => (!(w > 0) || !(r > 0)) ? 0 : (r === 1 ? w : w * (1 + r / 30));
+const fmtW = x => (x === null || x === undefined || x === '' || !isFinite(x)) ? '' : (Math.round(x * 10) / 10).toString();
+const e1rm = (w, r) => (!(w > 0) || !(r > 0)) ? 0 : (r === 1 ? w : w * (1 + r / 30)); // Epley
+const unit = () => (D && D.settings && D.settings.unit) || 'lb';
 const isStandalone = () => window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-
-const exById = id => D.exercises.find(e => e.id === id);
-const exName = (id, fallback) => (exById(id) || {}).name || fallback || '(removed exercise)';
-function findOrCreateExercise(name) {
-  name = name.trim().replace(/\s+/g, ' ');
-  if (!name) return null;
-  let ex = D.exercises.find(e => e.name.toLowerCase() === name.toLowerCase());
-  if (!ex) { ex = { id: uid(), name }; D.exercises.push(ex); }
-  return ex;
-}
-const sortedSessions = () => [...D.sessions].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.createdAt || 0) - (b.createdAt || 0));
-function entriesFor(exId, excludeSessionId) {
-  const out = [];
-  for (const s of sortedSessions()) {
-    if (s.id === excludeSessionId) continue;
-    for (const en of s.entries) if (en.exerciseId === exId)
-      out.push({ date: s.date, weight: en.weight, reps: en.reps, e1: e1rm(en.weight, en.reps), sessionId: s.id, workout: s.templateName });
-  }
-  return out;
-}
-const lastTop = (exId, excl) => { const l = entriesFor(exId, excl); return l[l.length - 1] || null; };
-const bestE1 = (exId, excl) => entriesFor(exId, excl).reduce((m, e) => Math.max(m, e.e1), 0);
-function validEntry(it) { const w = num(it.weight), r = parseInt(it.reps, 10); return w >= 0 && w < 2000 && r >= 1 && r <= 100; }
-
+const blankTarget = () => ({ weight: '', reps: '', rpe: '' });
+const fmtSet = a => a ? `${fmtW(a.weight)}×${a.reps}${a.rpe !== null && a.rpe !== undefined && a.rpe !== '' ? ' @' + a.rpe : ''}` : '';
 let toastTimer;
 function toast(msg, err) {
   const t = $('#toast'); t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', err ? 4200 : 2600);
 }
 
-/* ============ charts (SVG) ============ */
+/* ================= CSV + program parsing ================= */
+function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+const csvCell = v => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const toCsv = rows => rows.map(r => r.map(csvCell).join(',')).join('\n');
+
+const NAME_ALIAS = { 'bench': 'BB bench', 'squat': 'BB squat', 'deadlift': 'Deadlift' };
+function splitExercise(raw) {
+  const m = raw.match(/^(.*?):\s*(top set|backoffs?|warm-?up\s*\/\s*attempt)\s*$/i);
+  if (!m) return { base: raw.trim(), kind: null };
+  let base = m[1].trim(); base = NAME_ALIAS[base.toLowerCase()] || base;
+  const k = m[2].toLowerCase();
+  return { base, kind: k.startsWith('top') ? 'Top' : k.startsWith('back') ? 'Backoff' : 'test' };
+}
+function parseSetsReps(s) {
+  const m = String(s || '').match(/^\s*(\d+)\s*[×xX*]\s*(.+?)\s*$/);
+  if (!m) return { n: 1, reps: String(s || '').trim() };
+  return { n: Math.min(12, Math.max(1, parseInt(m[1], 10))), reps: m[2] };
+}
+function weekStartFrom(label, prevStart, firstYear) {
+  const m = String(label).match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b/i);
+  if (!m) return null;
+  const mo = MON.findIndex(x => x.toLowerCase() === m[1].slice(0, 3).toLowerCase()), d = +m[2];
+  if (prevStart) { // keep weeks in order: first year that lands on/after the previous week
+    const py = +prevStart.slice(0, 4);
+    for (const y of [py, py + 1]) { const s = ymd(new Date(y, mo, d)); if (s >= prevStart) return s; }
+  }
+  if (firstYear) return ymd(new Date(firstYear, mo, d));
+  const now = new Date(); let best = null;
+  for (const y of [now.getFullYear() - 1, now.getFullYear(), now.getFullYear() + 1]) {
+    const t = new Date(y, mo, d), diff = Math.abs(t - now); if (!best || diff < best.diff) best = { t, diff };
+  }
+  return ymd(best.t);
+}
+function dayDateFrom(dayName, weekStart) {
+  if (!weekStart) return null;
+  const m = String(dayName).match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)/i); if (!m) return null;
+  const want = DOW.findIndex(x => x.toLowerCase() === m[1].toLowerCase());
+  const [y, mo, d] = weekStart.split('-').map(Number), ws = new Date(y, mo - 1, d);
+  ws.setDate(ws.getDate() + ((want - ws.getDay() + 7) % 7));
+  return ymd(ws);
+}
+// Program CSV columns: Week, Day, Exercise, Sets × Reps, Load, RPE, Notes
+function parseProgramCsv(text, firstYear) {
+  const rows = parseCsv(text).filter(r => r.some(c => String(c).trim()));
+  if (!rows.length) throw new Error('empty');
+  const header = rows.shift().map(h => h.trim().toLowerCase());
+  const col = (...names) => header.findIndex(h => names.some(n => h.startsWith(n)));
+  const cW = col('week'), cD = col('day'), cE = col('exercise'), cS = col('sets'), cL = col('load', 'weight'), cR = col('rpe'), cN = col('note');
+  if (cW < 0 || cD < 0 || cE < 0 || cS < 0) throw new Error('Needs columns: Week, Day, Exercise, Sets × Reps');
+  const days = []; let cur = null, prevWeek = null, weekStart = null;
+  for (const r of rows) {
+    const g = c => (c >= 0 ? String(r[c] ?? '').trim() : '');
+    const week = g(cW), day = g(cD), exRaw = g(cE); if (!week || !day || !exRaw) continue;
+    if (week !== prevWeek) { weekStart = weekStartFrom(week, weekStart, weekStart ? null : firstYear); prevWeek = week; }
+    if (!cur || cur.group !== week || cur.name !== day) { cur = { group: week, name: day, date: dayDateFrom(day, weekStart), exercises: [] }; days.push(cur); }
+    const { base, kind } = splitExercise(exRaw), { n, reps } = parseSetsReps(g(cS));
+    const load = g(cL), rpe = g(cR).replace(/^[—–-]$/, ''), note = g(cN);
+    let ex = cur.exercises[cur.exercises.length - 1];
+    if (!(ex && kind && ex.base === base && ex.kinded)) { ex = { base, name: base, notes: '', sets: [], rows: 0, kinded: !!kind }; cur.exercises.push(ex); }
+    ex.rows++;
+    for (let i = 0; i < n; i++) ex.sets.push({ label: kind && kind !== 'test' ? kind : '', warmup: false, note: i === 0 ? note : '', target: { weight: load, reps, rpe }, _test: kind === 'test' });
+  }
+  for (const d of days) for (const ex of d.exercises) {
+    if (ex.rows === 1) { ex.notes = ex.sets[0] ? ex.sets[0].note : ''; ex.sets.forEach(s => s.note = ''); }
+    if (ex.sets.some(s => s._test)) {
+      let oi = ex.sets.findIndex(s => /opener/i.test(s.note));
+      ex.sets.forEach((s, i) => {
+        if (oi < 0) s.label = 'Set';
+        else if (i < oi) { s.label = 'Warm-up'; s.warmup = true; }
+        else s.label = i === oi ? 'Opener' : 'Attempt';
+      });
+    }
+    ex.sets.forEach(s => delete s._test);
+  }
+  return days;
+}
+function buildProgram(text, exercises, firstYear) {
+  const find = name => {
+    name = name.trim().replace(/\s+/g, ' ');
+    let e = exercises.find(x => x.name.toLowerCase() === name.toLowerCase());
+    if (!e) { e = { id: uid(), name }; exercises.push(e); }
+    return e;
+  };
+  return parseProgramCsv(text, firstYear).map(d => ({
+    id: uid(), name: d.name, group: d.group, date: d.date, program: true,
+    exercises: d.exercises.map(x => ({ exerciseId: find(x.name).id, notes: x.notes, sets: x.sets }))
+  }));
+}
+
+/* ================= storage ================= */
+function defaultData() {
+  const exercises = [];
+  const templates = buildProgram(PROGRAM_CSV, exercises, 2026);
+  return { version: 2, programName: DEFAULT_PROGRAM_NAME, exercises, templates, sessions: [], weights: [], draft: null, settings: { unit: 'lb', lastBackup: null } };
+}
+function valid(d) { return d && typeof d === 'object' && Array.isArray(d.exercises) && Array.isArray(d.templates) && Array.isArray(d.sessions) && Array.isArray(d.weights); }
+function migrate(d) { // v1 (one top set per exercise) -> v2 (sets with targets/actuals)
+  if (d.version === 2) return d;
+  if (!(d.sessions.length || d.weights.length)) { const nd = defaultData(); nd.settings.lastBackup = (d.settings || {}).lastBackup || null; return nd; }
+  const exercises = d.exercises.slice();
+  const templates = buildProgram(PROGRAM_CSV, exercises, 2026);
+  const old = d.templates.map(t => ({ id: t.id, name: t.name, group: null, date: null, program: false,
+    exercises: (t.exerciseIds || []).map(id => ({ exerciseId: id, notes: '', sets: [1, 2, 3].map(() => ({ label: '', warmup: false, note: '', target: blankTarget() })) })) }));
+  const sessions = d.sessions.map(s => ({ id: s.id, date: s.date, templateId: s.templateId, templateName: s.templateName, group: null, createdAt: s.createdAt,
+    entries: (s.entries || []).map(e => ({ exerciseId: e.exerciseId, exerciseName: e.exerciseName, notes: '', userNote: '',
+      sets: [{ label: 'Top', warmup: false, note: '', target: blankTarget(), actual: { weight: e.weight, reps: e.reps, rpe: null }, done: true }] })) }));
+  return { version: 2, programName: DEFAULT_PROGRAM_NAME, exercises, templates: [...templates, ...old], sessions, weights: d.weights, draft: null, settings: Object.assign({ unit: 'lb', lastBackup: null }, d.settings || {}) };
+}
+function normalize(d) {
+  d.version = 2;
+  d.settings = Object.assign({ unit: 'lb', lastBackup: null }, d.settings || {});
+  d.programName = d.programName || DEFAULT_PROGRAM_NAME;
+  if (d.draft === undefined) d.draft = null;
+  if (d.draft && !Array.isArray(d.draft.items)) d.draft = null;
+  const fixSet = s => ({ label: s.label || '', warmup: !!s.warmup, note: s.note || '', target: Object.assign(blankTarget(), s.target || {}) });
+  d.exercises = d.exercises.filter(e => e && e.id && e.name);
+  d.templates = d.templates.filter(t => t && t.id).map(t => ({ ...t, exercises: (t.exercises || []).map(x => ({ exerciseId: x.exerciseId, notes: x.notes || '', sets: (x.sets || []).map(fixSet) })) }));
+  d.sessions = d.sessions.filter(s => s && s.id && s.date).map(s => ({ ...s, entries: (s.entries || []).map(e => ({ ...e, sets: (e.sets || []).map(st => ({ ...fixSet(st), actual: st.actual || { weight: null, reps: null, rpe: null }, done: !!st.done })) })) }));
+  d.weights = d.weights.filter(w => w && w.date && isFinite(w.weight));
+  return d;
+}
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) {}
+  if (raw) {
+    try { const d = JSON.parse(raw); if (valid(d)) return normalize(migrate(d)); } catch (e) {}
+    try { localStorage.setItem(CORRUPT_KEY, raw); } catch (e) {}
+  }
+  return defaultData();
+}
+let D = load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(D)); return true; }
+  catch (e) { toast('Could not save. Storage may be full or blocked. Export a backup now.', true); return false; }
+}
+save();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+/* ================= queries ================= */
+const exById = id => D.exercises.find(e => e.id === id);
+const exName = (id, fb) => (exById(id) || {}).name || fb || '(removed exercise)';
+function findOrCreateExercise(name) {
+  name = String(name || '').trim().replace(/\s+/g, ' '); if (!name) return null;
+  let ex = D.exercises.find(e => e.name.toLowerCase() === name.toLowerCase());
+  if (!ex) { ex = { id: uid(), name }; D.exercises.push(ex); }
+  return ex;
+}
+const sortedSessions = () => [...D.sessions].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.createdAt || 0) - (b.createdAt || 0));
+const workSets = entry => entry.sets.filter(s => s.done && !s.warmup && s.actual && isFinite(s.actual.weight) && s.actual.reps > 0);
+function bestSet(entry) {
+  let b = null;
+  for (const s of workSets(entry)) { const e = e1rm(s.actual.weight, s.actual.reps); if (!b || e > b.e1 || (e === b.e1 && s.actual.weight > b.weight)) b = { weight: s.actual.weight, reps: s.actual.reps, rpe: s.actual.rpe, e1: e }; }
+  return b;
+}
+function entriesFor(exId, excl) { // one point per session: its best working set
+  const out = [];
+  for (const s of sortedSessions()) {
+    if (s.id === excl) continue;
+    for (const en of s.entries) if (en.exerciseId === exId) { const b = bestSet(en); if (b) out.push({ ...b, date: s.date, sessionId: s.id, workout: s.templateName, nSets: workSets(en).length }); }
+  }
+  return out;
+}
+const bestE1 = (exId, excl) => entriesFor(exId, excl).reduce((m, e) => Math.max(m, e.e1), 0);
+function lastEntry(exId, templateName, excl) { // prefer same workout day (e.g. "Mon · Upper 1"), else most recent
+  let any = null;
+  for (const s of sortedSessions().reverse()) {
+    if (s.id === excl) continue;
+    const e = s.entries.find(x => x.exerciseId === exId && x.sets.some(st => st.done)); if (!e) continue;
+    if (templateName && s.templateName === templateName) return { session: s, entry: e };
+    if (!any) any = { session: s, entry: e };
+  }
+  return any;
+}
+const tplSessions = t => D.sessions.filter(s => s.templateId === t.id).sort((a, b) => a.date < b.date ? 1 : -1);
+function validActual(a) {
+  const w = num(a.weight), r = String(a.reps).trim(), rp = String(a.rpe ?? '').trim();
+  if (!(w >= 0 && w < 2000) || !/^\d+$/.test(r) || +r > 100) return false;
+  if (rp && !(num(rp) >= 1 && num(rp) <= 10)) return false;
+  return true;
+}
+function suggestWeight(s, ls) {
+  const t = String(s.target.weight || '').trim();
+  if (isNum(t)) return t;
+  const m = t.match(/^(\d+(?:\.\d+)?)\s*\/\s*side$/i); if (m) return m[1];
+  if (/^bw$/i.test(t)) return '0';
+  if (ls && ls.actual) return fmtW(ls.actual.weight);
+  return '';
+}
+const suggestReps = s => /^\d+$/.test(String(s.target.reps || '').trim()) ? String(s.target.reps).trim() : '';
+
+/* ================= chart ================= */
 function niceTicks(min, max, n) {
   const span = max - min || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), norm = raw / mag;
   const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
@@ -219,7 +743,6 @@ function niceTicks(min, max, n) {
   for (let v = lo; v <= hi + step / 2; v += step) t.push(Math.round(v * 100) / 100);
   return t;
 }
-// series: [{pts:[{x(dayNum),y,tip}], kind:'line'|'dots'|'both', color, width}]
 function chart(series) {
   const all = series.flatMap(s => s.pts);
   if (!all.length) return '<div class="empty">No data in this range yet.</div>';
@@ -233,8 +756,7 @@ function chart(series) {
   const Y = y => pt + (1 - (y - ymin) / (ymax - ymin)) * (H - pt - pb);
   let g = '';
   for (const t of ticks) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${pl - 6}" y="${Y(t) + 4}" text-anchor="end" font-size="10" fill="var(--muted)">${t}</text>`;
-  const xl = [xmin, Math.round((xmin + xmax) / 2), xmax];
-  xl.forEach((x, i) => g += `<text x="${X(x)}" y="${H - 7}" text-anchor="${['start', 'middle', 'end'][i]}" font-size="10" fill="var(--muted)">${fmtDate(fromDay(x))}</text>`);
+  [xmin, Math.round((xmin + xmax) / 2), xmax].forEach((x, i) => g += `<text x="${X(x)}" y="${H - 7}" text-anchor="${['start', 'middle', 'end'][i]}" font-size="10" fill="var(--muted)">${fmtDate(fromDay(x))}</text>`);
   let lines = '', dots = '', hits = '';
   for (const s of series) {
     const pts = [...s.pts].sort((a, b) => a.x - b.x);
@@ -242,38 +764,55 @@ function chart(series) {
       lines += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.5}" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => X(p.x).toFixed(1) + ',' + Y(p.y).toFixed(1)).join(' ')}"/>`;
     if (s.kind === 'dots' || s.kind === 'both' || pts.length === 1)
       for (const p of pts) dots += `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${s.r || 3.5}" fill="${s.color}" ${s.fillOpacity ? `fill-opacity="${s.fillOpacity}"` : ''}/>`;
-    if (s.tips !== false)
-      for (const p of pts) hits += `<circle data-action="tip" data-tip="${esc(p.tip || '')}" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="11" fill="transparent"/>`;
+    if (s.tips !== false) for (const p of pts) hits += `<circle data-action="tip" data-tip="${esc(p.tip || '')}" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="11" fill="transparent"/>`;
   }
   return `<div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img">${g}${lines}${dots}${hits}</svg><div class="tip">Tap a point for details</div></div>`;
 }
 
-/* ============ views ============ */
+/* ================= views ================= */
 let view = { name: 'workouts' };
-const ui = { metric: 'e1', range: 'all', wRange: '90', histShown: 8, wShown: 20 };
+const ui = { metric: 'e1', range: 'all', wRange: '90', histShown: 8, wShown: 20, wDate: null };
 
 function backupBanner() {
-  const n = D.sessions.length + D.weights.length;
-  if (!n) return '';
-  const last = D.settings.lastBackup;
-  const days = last ? Math.floor((Date.now() - last) / 864e5) : null;
+  if (!(D.sessions.length + D.weights.length)) return '';
+  const last = D.settings.lastBackup, days = last ? Math.floor((Date.now() - last) / 864e5) : null;
   if (days !== null && days < 7) return '';
-  return `<div class="card banner warn row between"><div class="grow"><div class="b">${last ? `Last backup was ${days} days ago` : 'No backup yet'}</div><div class="small muted">Your data only lives on this phone. Save a copy to Files.</div></div><button class="btn secondary" data-action="exportJson">Back up</button></div>`;
+  return `<div class="card banner warn row between"><div class="grow"><div class="b">${last ? `Last backup was ${days} days ago` : 'No backup yet'}</div><div class="small muted">Your data only lives on this phone. Save a copy to Files.</div></div><button class="btn secondary sm" data-action="exportJson">Back up</button></div>`;
 }
-
+function dayRow(t, isToday) {
+  const ss = tplSessions(t), done = ss.length > 0;
+  return `<div class="item"><div class="status ${done ? 'ok' : isToday ? 'today' : ''}">✓</div>
+    <div class="grow tap" data-action="editTpl" data-id="${t.id}"><div class="b ellipsis">${esc(t.name)}</div><div class="small muted ellipsis">${t.date ? fmtDate(t.date, { dow: true }) + ' · ' : ''}${t.exercises.length} exercises${done ? ' · logged ' + fmtDate(ss[0].date) : ''}</div></div>
+    <button class="btn ${done ? 'ghost' : ''} sm" data-action="start" data-id="${t.id}">${done ? 'Redo' : 'Start'}</button></div>`;
+}
 function vWorkouts() {
+  const t0 = today();
   let h = '<h1>Workouts</h1>';
   if (D.draft) {
-    const dr = D.draft, done = dr.items.filter(i => i.done).length;
-    h += `<div class="card banner row between"><div class="grow"><div class="b">${dr.mode === 'edit' ? 'Editing a past workout' : 'Workout in progress'}</div><div class="small muted">${esc(dr.templateName)} · ${fmtDate(dr.date)} · ${done}/${dr.items.length} logged</div></div><button class="btn" data-action="resume">Resume</button></div>`;
+    const dr = D.draft, all = dr.items.flatMap(i => i.sets), done = all.filter(s => s.done).length;
+    h += `<div class="card banner row between"><div class="grow"><div class="b">${dr.mode === 'edit' ? 'Editing a past workout' : 'Workout in progress'}</div><div class="small muted">${esc(dr.templateName)} · ${done}/${all.length} sets logged</div></div><button class="btn" data-action="resume">Resume</button></div>`;
   }
   h += backupBanner();
-  h += '<h2>Templates</h2>';
-  if (!D.templates.length) h += '<div class="card empty">No templates yet. Create one below.</div>';
-  for (const t of D.templates) {
-    const last = sortedSessions().filter(s => s.templateId === t.id).pop();
-    h += `<div class="card row"><div class="grow" data-action="editTpl" data-id="${t.id}" style="cursor:pointer"><div class="b ellipsis">${esc(t.name)}</div><div class="small muted">${t.exerciseIds.length} exercise${t.exerciseIds.length === 1 ? '' : 's'}${last ? ' · last done ' + fmtDate(last.date) : ''}</div></div><button class="btn ghost" data-action="editTpl" data-id="${t.id}" aria-label="Edit">Edit</button><button class="btn" data-action="start" data-id="${t.id}">Start</button></div>`;
+  const prog = D.templates.filter(t => t.program);
+  if (prog.length) {
+    const byDate = (a, b) => (a.date || '') < (b.date || '') ? -1 : 1;
+    const pending = prog.filter(t => !tplSessions(t).length).sort(byDate);
+    const next = pending.find(t => t.date && t.date >= t0);
+    const missed = pending.filter(t => t.date && t.date < t0 && dayNum(t0) - dayNum(t.date) <= 6);
+    if (next && !D.draft) h += `<div class="card"><div class="small muted b" style="text-transform:uppercase;letter-spacing:.03em">Next up · ${relDay(next.date)}</div><div class="row" style="margin-top:4px"><div class="grow"><div class="b" style="font-size:19px">${esc(next.name)}</div><div class="small muted">${esc(next.group || '')} · ${next.exercises.length} exercises</div></div><button class="btn" data-action="start" data-id="${next.id}">Start</button></div></div>`;
+    if (missed.length && !D.draft) h += `<div class="card banner warn"><div class="b" style="margin-bottom:2px">Not logged yet</div><div class="list">${missed.map(t => dayRow(t)).join('')}</div></div>`;
+    h += `<h2>${esc(D.programName)}</h2>`;
+    const groups = [...new Set(prog.map(t => t.group))];
+    const curGroup = (prog.find(t => t.date === t0) || next || {}).group;
+    for (const g of groups) {
+      const days = prog.filter(t => t.group === g), doneN = days.filter(t => tplSessions(t).length).length;
+      const span = days[0].date ? ` <span class="muted small" style="font-weight:400">${doneN}/${days.length} done</span>` : '';
+      h += `<details class="card week" ${g === curGroup ? 'open' : ''}><summary><span><span class="b">${esc(g)}</span>${span}</span></summary><div class="list">${days.map(t => dayRow(t, t.date === t0)).join('')}</div></details>`;
+    }
   }
+  const mine = D.templates.filter(t => !t.program);
+  h += '<h2>My templates</h2>';
+  if (mine.length) h += `<div class="card list">${mine.map(t => dayRow(t)).join('')}</div>`;
   h += `<button class="btn secondary block" data-action="newTpl">+ New template</button>`;
   h += '<h2>History</h2>';
   const ss = sortedSessions().reverse();
@@ -281,8 +820,8 @@ function vWorkouts() {
   else {
     h += '<div class="card list">';
     for (const s of ss.slice(0, ui.histShown)) {
-      const top = s.entries.slice(0, 2).map(e => `${esc(exName(e.exerciseId, e.exerciseName))} ${fmtW(e.weight)}×${e.reps}`).join(' · ');
-      h += `<div class="item tap" data-action="openSession" data-id="${s.id}"><div class="grow"><div class="b">${esc(s.templateName || 'Workout')} <span class="muted small" style="font-weight:400">· ${fmtDate(s.date, { dow: true })}</span></div><div class="small muted ellipsis">${s.entries.length} exercises · ${top}</div></div><span class="chev">›</span></div>`;
+      const nDone = s.entries.reduce((a, e) => a + e.sets.filter(x => x.done).length, 0);
+      h += `<div class="item tap" data-action="openSession" data-id="${s.id}"><div class="grow"><div class="b ellipsis">${esc(s.templateName || 'Workout')}</div><div class="small muted ellipsis">${fmtDate(s.date, { dow: true })}${s.group ? ' · ' + esc(s.group) : ''} · ${nDone} sets</div></div><span class="chev">›</span></div>`;
     }
     h += '</div>';
     if (ss.length > ui.histShown) h += `<button class="link" data-action="moreHist">Show more</button>`;
@@ -290,148 +829,220 @@ function vWorkouts() {
   return h;
 }
 
+const exDatalist = () => `<datalist id="exList">${[...D.exercises].sort((a, b) => a.name.localeCompare(b.name)).map(e => `<option value="${esc(e.name)}">`).join('')}</datalist>`;
 function vTemplate() {
   const t = D.templates.find(x => x.id === view.id);
   if (!t) { view = { name: 'workouts' }; return vWorkouts(); }
-  let h = `<button class="back" data-action="tab" data-tab="workouts">‹ Workouts</button><h1>Edit template</h1>`;
-  h += `<div class="card"><label class="lbl">Template name</label><input id="tplName" value="${esc(t.name)}" maxlength="40"></div>`;
-  h += '<h2>Exercises (in order)</h2><div class="card list">';
-  if (!t.exerciseIds.length) h += '<div class="empty">No exercises yet.</div>';
-  t.exerciseIds.forEach((id, i) => {
-    h += `<div class="item"><div class="grow ellipsis">${i + 1}. ${esc(exName(id))}</div>
-      <button class="iconbtn" data-action="tplMove" data-i="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
-      <button class="iconbtn" data-action="tplMove" data-i="${i}" data-d="1" ${i === t.exerciseIds.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
-      <button class="iconbtn del" data-action="tplRemove" data-i="${i}" aria-label="Remove">✕</button></div>`;
+  let h = `<button class="back" data-action="tab" data-tab="workouts">‹ Workouts</button>`;
+  h += `<div class="card"><label class="lbl">Workout name</label><input id="tplName" value="${esc(t.name)}" maxlength="60">${t.group ? `<div class="small muted" style="margin-top:6px">${esc(t.group)}${t.date ? ' · planned ' + fmtDate(t.date, { dow: true }) : ''}</div>` : ''}
+    <button class="btn block" style="margin-top:10px" data-action="start" data-id="${t.id}">Start this workout</button></div>`;
+  h += `<p class="small muted" style="margin:4px 4px 10px">Set the target weight, reps and RPE for every set. Targets can be text too, like "6–8", "60/side" or "last wk, +5". Changes save automatically and never touch your history.</p>`;
+  t.exercises.forEach((x, ei) => {
+    h += `<div class="card"><div class="row"><div class="grow b ellipsis" style="font-size:17px">${ei + 1}. ${esc(exName(x.exerciseId))}</div>
+      <button class="iconbtn" data-action="tplMove" data-ei="${ei}" data-d="-1" ${ei === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+      <button class="iconbtn" data-action="tplMove" data-ei="${ei}" data-d="1" ${ei === t.exercises.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+      <button class="iconbtn del" data-action="tplRemove" data-ei="${ei}" aria-label="Remove exercise">✕</button></div>
+      <label class="lbl" style="margin-top:10px">Notes</label><textarea data-tn="${ei}" rows="2" placeholder="Cues, rest time, progression rule…">${esc(x.notes)}</textarea>
+      <div class="tset hdr" style="margin-top:10px"><span>#</span><span>Weight</span><span>Reps</span><span>RPE</span><span></span></div>`;
+    x.sets.forEach((s, si) => {
+      h += `<div class="tset"><span class="small b" title="${esc(s.label)}">${si + 1}</span>
+        <input data-ts="weight" data-ei="${ei}" data-si="${si}" value="${esc(s.target.weight)}" placeholder="lb" aria-label="Target weight">
+        <input data-ts="reps" data-ei="${ei}" data-si="${si}" value="${esc(s.target.reps)}" placeholder="reps" aria-label="Target reps">
+        <input data-ts="rpe" data-ei="${ei}" data-si="${si}" value="${esc(s.target.rpe)}" placeholder="RPE" aria-label="Target RPE">
+        <button class="iconbtn del" data-action="tplRemoveSet" data-ei="${ei}" data-si="${si}" aria-label="Remove set">✕</button></div>
+        ${s.label || s.note ? `<div class="small muted" style="margin:-2px 0 8px 28px">${s.label ? `<span class="set-lbl" style="margin-right:6px">${esc(s.label)}</span>` : ''}${esc(s.note)}</div>` : ''}`;
+    });
+    h += `<button class="link" data-action="tplAddSet" data-ei="${ei}">+ Add set</button></div>`;
   });
-  h += `</div><div class="card"><label class="lbl">Add exercise (pick existing or type a new name)</label><div class="addrow"><input id="tplAdd" list="exList" placeholder="e.g. Barbell Bench Press" autocomplete="off"><button class="btn" data-action="tplAdd">Add</button></div>${exDatalist()}</div>`;
-  h += `<p class="small muted" style="margin:6px 4px">Renaming or removing exercises here never deletes your history. Logs are linked to the exercise itself, not the template.</p>`;
-  h += `<button class="btn danger block" data-action="tplDelete">Delete template</button>`;
-  return h;
-}
-const exDatalist = () => `<datalist id="exList">${[...D.exercises].sort((a, b) => a.name.localeCompare(b.name)).map(e => `<option value="${esc(e.name)}">`).join('')}</datalist>`;
-
-function vSession() {
-  const s = D.sessions.find(x => x.id === view.id);
-  if (!s) { view = { name: 'workouts' }; return vWorkouts(); }
-  let h = `<button class="back" data-action="tab" data-tab="workouts">‹ Workouts</button><h1>${esc(s.templateName || 'Workout')}</h1><div class="muted" style="margin:-8px 2px 14px">${fmtDate(s.date, { dow: true, year: true })}</div>`;
-  h += '<div class="card"><table><tr><th>Exercise</th><th class="r">Top set</th><th class="r">Est. 1RM</th></tr>';
-  for (const e of s.entries) h += `<tr data-action="openEx" data-id="${e.exerciseId}" style="cursor:pointer"><td>${esc(exName(e.exerciseId, e.exerciseName))}</td><td class="r">${fmtW(e.weight)} × ${e.reps}</td><td class="r">${e.weight > 0 ? Math.round(e1rm(e.weight, e.reps)) : '–'}</td></tr>`;
-  h += '</table></div>';
-  h += `<div class="row"><button class="btn secondary grow" data-action="editSession" data-id="${s.id}">Edit workout</button><button class="btn danger" data-action="deleteSession" data-id="${s.id}">Delete</button></div>`;
+  h += `<div class="card"><label class="lbl">Add exercise (pick existing or type a new name)</label><div class="addrow"><input id="tplAdd" list="exList" placeholder="e.g. Lat pulldown" autocomplete="off"><button class="btn" data-action="tplAdd">Add</button></div>${exDatalist()}</div>`;
+  h += `<button class="btn danger block" data-action="tplDelete">Delete this workout</button>`;
   return h;
 }
 
+/* ---- logger ---- */
+function setRow(it, ei, s, si, L) {
+  const ls = L && L.entry.sets[si] && L.entry.sets[si].done ? L.entry.sets[si] : null;
+  const t = s.target;
+  const tgt = [t.weight ? `<b>${esc(t.weight)}</b>${isNum(t.weight) ? ' ' + unit() : ''}` : '', t.reps ? `× <b>${esc(t.reps)}</b>` : '', t.rpe ? `@ <b>${esc(t.rpe)}</b>` : ''].filter(Boolean).join(' ');
+  let h = `<div class="set ${s.done ? 'done' : ''} ${s.warmup ? 'wu' : ''}" data-si="${si}">`;
+  h += `<div class="set-meta"><span class="set-n">${si + 1}</span>${s.label ? `<span class="set-lbl">${esc(s.label)}</span>` : ''}<span class="tgt">${tgt ? 'Target ' + tgt : '<span class="muted">No target</span>'}</span>${ls && (L.session.templateName === D.draft.templateName || !(t.weight || t.reps)) ? `<span class="lastset">Last ${esc(fmtSet(ls.actual))}</span>` : ''}</div>`;
+  if (it.editing) h += `<div class="tedit">
+      <input data-tf="weight" data-ei="${ei}" data-si="${si}" value="${esc(t.weight)}" placeholder="target lb" aria-label="Target weight">
+      <input data-tf="reps" data-ei="${ei}" data-si="${si}" value="${esc(t.reps)}" placeholder="reps" aria-label="Target reps">
+      <input data-tf="rpe" data-ei="${ei}" data-si="${si}" value="${esc(t.rpe)}" placeholder="RPE" aria-label="Target RPE">
+      <button class="iconbtn del" data-action="removeSet" data-ei="${ei}" data-si="${si}" aria-label="Remove set">✕</button></div>`;
+  const rpeBad = String(s.actual.rpe).trim() && !(num(s.actual.rpe) >= 1 && num(s.actual.rpe) <= 10);
+  h += `<div class="set-in">
+      <input data-af="weight" data-ei="${ei}" data-si="${si}" inputmode="decimal" value="${esc(s.actual.weight)}" placeholder="${esc(suggestWeight(s, ls) || 'lb')}" aria-label="Actual weight">
+      <input data-af="reps" data-ei="${ei}" data-si="${si}" inputmode="numeric" pattern="[0-9]*" value="${esc(s.actual.reps)}" placeholder="${esc(t.reps || 'reps')}" aria-label="Actual reps">
+      <input data-af="rpe" data-ei="${ei}" data-si="${si}" inputmode="decimal" class="${rpeBad ? 'bad' : ''}" value="${esc(s.actual.rpe)}" placeholder="${esc(t.rpe && t.rpe.length < 7 ? t.rpe : 'RPE')}" aria-label="Actual RPE">
+      <button class="check" data-action="checkSet" data-ei="${ei}" data-si="${si}" aria-label="Log set">✓</button></div>`;
+  if (s.note) h += `<div class="set-note">${esc(s.note)}</div>`;
+  return h + '</div>';
+}
+function cardFoot(it) {
+  const b = bestSet({ sets: it.sets.map(s => s.done && validActual(s.actual) ? { ...s, actual: { weight: num(s.actual.weight), reps: parseInt(s.actual.reps, 10), rpe: s.actual.rpe } } : { ...s, done: false }) });
+  const nd = it.sets.filter(s => s.done).length;
+  if (!b) return `${nd}/${it.sets.length} sets logged`;
+  const best = bestE1(it.exerciseId, D.draft.sessionId);
+  const tag = !best ? '<span class="badge first">FIRST LOG</span>' : b.e1 > best + 1e-9 ? '<span class="badge">NEW PR</span>' : '';
+  return `<span>${nd}/${it.sets.length} sets · best set ${fmtW(b.weight)}×${b.reps} = est. 1RM <b style="color:var(--text)">${Math.round(b.e1)}</b>${best ? ` (best ever ${Math.round(best)})` : ''}</span>${tag}`;
+}
+function logCard(it, ei) {
+  const dr = D.draft, L = lastEntry(it.exerciseId, dr.templateName, dr.sessionId);
+  const alldone = it.sets.length && it.sets.every(s => s.done);
+  let h = `<div class="card ex ${alldone ? 'alldone' : ''}" data-ei="${ei}">`;
+  h += `<div class="row between" style="align-items:flex-start"><div class="grow ex-name">${esc(exName(it.exerciseId))}</div><button class="chip ${it.editing ? 'on' : ''}" data-action="toggleTargets" data-ei="${ei}">${it.editing ? 'Done' : 'Edit targets'}</button></div>`;
+  if (it.notes) h += `<div class="note">${esc(it.notes)}</div>`;
+  h += L ? `<div class="last small"><b>Last time</b> · ${fmtDate(L.session.date)}${L.session.templateName !== dr.templateName ? ` (${esc(L.session.templateName)})` : ''}: ${esc(L.entry.sets.filter(s => s.done).map(s => fmtSet(s.actual)).join(' · '))}${L.entry.userNote ? `<br><i>“${esc(L.entry.userNote)}”</i>` : ''}</div>` : `<div class="last small">No previous log for this exercise</div>`;
+  h += `<div class="set-in hdr"><span>Weight</span><span>Reps</span><span>RPE</span><span></span></div>`;
+  it.sets.forEach((s, si) => h += setRow(it, ei, s, si, L));
+  h += `<div class="row wrap" style="gap:4px 14px"><button class="link" data-action="addSet" data-ei="${ei}">+ Add set</button>${it.editing ? `<button class="link" style="color:var(--bad)" data-action="removeEx" data-ei="${ei}">Remove exercise</button>` : ''}</div>`;
+  h += `<textarea data-un="${ei}" rows="1" placeholder="Your notes: how it felt, cues, pain…">${esc(it.userNote || '')}</textarea>`;
+  h += `<div class="ex-foot">${cardFoot(it)}</div></div>`;
+  return h;
+}
 function vLog() {
   const dr = D.draft;
   if (!dr) { view = { name: 'workouts' }; return vWorkouts(); }
   let h = `<button class="back" data-action="leaveLog">‹ ${dr.mode === 'edit' ? 'Back' : 'Workouts'}</button>`;
-  h += `<h1 style="margin-bottom:6px">${esc(dr.templateName)}</h1>`;
-  h += `<div class="card row"><div class="grow"><label class="lbl">Workout date</label><input type="date" id="logDate" value="${dr.date}" max="${today()}"></div></div>`;
-  h += `<p class="small muted" style="margin:0 4px 12px">Numbers start at your last top set. Adjust them, then tap ✓ to log each exercise. Everything autosaves, so it's safe to leave the app.</p>`;
-  dr.items.forEach((it, i) => { h += logCard(it, i); });
-  h += `<div class="card"><label class="lbl">Add an exercise to this workout only</label><div class="addrow"><input id="logAdd" list="exList" placeholder="Exercise name" autocomplete="off"><button class="btn" data-action="logAdd">Add</button></div>${exDatalist()}</div>`;
-  h += `<div class="actionbar"><div class="inner"><button class="btn ghost" data-action="discard">Discard</button><button class="btn grow" data-action="submit">${dr.mode === 'edit' ? 'Save changes' : 'Submit workout'}</button></div></div>`;
+  h += `<h1 style="margin-bottom:2px">${esc(dr.templateName)}</h1><div class="muted small" style="margin:0 2px 12px">${esc(dr.group || '')}${dr.plannedDate ? ' · planned ' + fmtDate(dr.plannedDate, { dow: true }) : ''}</div>`;
+  h += `<div class="card"><label class="lbl">Date you lifted</label><input type="date" id="logDate" value="${dr.date}" max="${today()}"></div>`;
+  h += `<p class="small muted" style="margin:0 4px 12px">Gray numbers are targets. Type what you actually did, or tap ✓ to log the target as done. Everything autosaves.</p>`;
+  dr.items.forEach((it, ei) => h += logCard(it, ei));
+  h += `<div class="card"><label class="lbl">Add an exercise to this workout</label><div class="addrow"><input id="logAdd" list="exList" placeholder="Exercise name" autocomplete="off"><button class="btn" data-action="logAdd">Add</button></div>${exDatalist()}</div>`;
+  const all = dr.items.flatMap(i => i.sets), done = all.filter(s => s.done).length;
+  h += `<div class="actionbar"><div class="inner"><button class="btn ghost" data-action="discard">Discard</button><button class="btn grow" data-action="submit" id="submitBtn">${dr.mode === 'edit' ? 'Save changes' : 'Finish workout'} · ${done}/${all.length}</button></div></div>`;
   return h;
 }
-function logCard(it, i) {
-  const last = lastTop(it.exerciseId, D.draft.sessionId);
-  const lastTxt = last ? `Last: ${fmtW(last.weight)} × ${last.reps} · ${fmtDate(last.date)}` : 'First time logging this';
-  return `<div class="card ex ${it.done ? 'done' : ''}" data-idx="${i}">
-    <div class="ex-head"><div class="grow"><div class="ex-name">${esc(exName(it.exerciseId))}</div><div class="small muted">${lastTxt}</div></div>
-    <button class="check" data-action="check" data-idx="${i}" aria-label="Mark logged">✓</button></div>
-    <div class="ex-inputs">
-      <div><label class="lbl">Weight (${unit()})</label><div class="stepper"><button data-action="step" data-idx="${i}" data-f="weight" data-d="-1" aria-label="Less weight">−</button><input data-f="weight" inputmode="decimal" value="${esc(it.weight)}" placeholder="0" aria-label="Weight"><button data-action="step" data-idx="${i}" data-f="weight" data-d="1" aria-label="More weight">+</button></div></div>
-      <div><label class="lbl">Reps</label><div class="stepper"><button data-action="step" data-idx="${i}" data-f="reps" data-d="-1" aria-label="Fewer reps">−</button><input data-f="reps" inputmode="numeric" pattern="[0-9]*" value="${esc(it.reps)}" placeholder="0" aria-label="Reps"><button data-action="step" data-idx="${i}" data-f="reps" data-d="1" aria-label="More reps">+</button></div></div>
-    </div>
-    <div class="ex-foot">${cardFoot(it)}</div>
-    ${it.adhoc ? `<button class="link small" data-action="logRemove" data-idx="${i}" style="color:var(--bad);min-height:32px">Remove from this workout</button>` : ''}
-  </div>`;
+function rerenderCard(ei) {
+  const el = app.querySelector(`.ex[data-ei="${ei}"]`); if (!el) return go(view, true);
+  try { el.outerHTML = logCard(D.draft.items[ei], ei); } catch (e) { go(view, true); }
+  updateSubmit();
 }
-function cardFoot(it) {
-  if (!validEntry(it)) return 'Enter weight and reps';
-  const w = num(it.weight), r = parseInt(it.reps, 10), e = e1rm(w, r);
-  if (!(w > 0)) return 'Bodyweight set';
-  const best = bestE1(it.exerciseId, D.draft.sessionId);
-  let tag = '';
-  if (!best) tag = '<span class="badge first">FIRST LOG</span>';
-  else if (e > best + 1e-9) tag = '<span class="badge">NEW PR</span>';
-  return `<span>Est. 1RM <b style="color:var(--text)">${Math.round(e)}</b>${best ? ` · best ${Math.round(best)}` : ''}</span>${tag}`;
-}
-function refreshCard(i) {
-  const card = app.querySelector(`.ex[data-idx="${i}"]`); if (!card) return;
-  const it = D.draft.items[i];
-  card.classList.toggle('done', !!it.done);
+function refreshSet(ei, si) {
+  const it = D.draft.items[ei], s = it.sets[si], card = app.querySelector(`.ex[data-ei="${ei}"]`); if (!card) return;
+  const row = card.querySelector(`.set[data-si="${si}"]`);
+  row.classList.toggle('done', !!s.done);
+  const rp = row.querySelector('input[data-af="rpe"]'), v = String(s.actual.rpe).trim();
+  rp.classList.toggle('bad', !!v && !(num(v) >= 1 && num(v) <= 10));
+  card.classList.toggle('alldone', it.sets.every(x => x.done));
   card.querySelector('.ex-foot').innerHTML = cardFoot(it);
+  updateSubmit();
+}
+function refreshTargetText(ei, si) { // update one set's target line + placeholders in place (no re-render, keeps focus)
+  const it = D.draft.items[ei], row = app.querySelector(`.ex[data-ei="${ei}"] .set[data-si="${si}"]`); if (!row) return;
+  const L = lastEntry(it.exerciseId, D.draft.templateName, D.draft.sessionId);
+  const tmp = document.createElement('div'); tmp.innerHTML = setRow(it, ei, it.sets[si], si, L);
+  row.querySelector('.set-meta').innerHTML = tmp.querySelector('.set-meta').innerHTML;
+  ['weight', 'reps', 'rpe'].forEach(f => { row.querySelector(`[data-af="${f}"]`).placeholder = tmp.querySelector(`[data-af="${f}"]`).placeholder; });
+}
+function updateSubmit() {
+  const b = $('#submitBtn'); if (!b || !D.draft) return;
+  const all = D.draft.items.flatMap(i => i.sets);
+  b.textContent = `${D.draft.mode === 'edit' ? 'Save changes' : 'Finish workout'} · ${all.filter(s => s.done).length}/${all.length}`;
 }
 
+/* ---- session (finished workout) ---- */
+function vSession() {
+  const s = D.sessions.find(x => x.id === view.id);
+  if (!s) { view = { name: 'workouts' }; return vWorkouts(); }
+  let h = `<button class="back" data-action="tab" data-tab="workouts">‹ Workouts</button><h1 style="margin-bottom:2px">${esc(s.templateName || 'Workout')}</h1><div class="muted" style="margin:0 2px 14px">${fmtDate(s.date, { dow: true, year: true })}${s.group ? ' · ' + esc(s.group) : ''}</div>`;
+  h += `<div class="card"><div class="b" style="margin-bottom:8px">Export this workout</div><div class="row"><button class="btn grow" data-action="exportSessionCsv" data-id="${s.id}">CSV file</button><button class="btn secondary grow" data-action="copySession" data-id="${s.id}">Copy as text</button></div></div>`;
+  h += '<div class="card">';
+  for (const e of s.entries) {
+    const b = bestSet(e);
+    h += `<div class="exblock"><div class="row between tap" data-action="openEx" data-id="${e.exerciseId}"><div class="b">${esc(exName(e.exerciseId, e.exerciseName))}</div><div class="small muted">${b && b.weight > 0 ? 'e1RM ' + Math.round(b.e1) + ' ›' : '›'}</div></div>`;
+    h += '<table><tr><th>Set</th><th>Target</th><th class="r">Actual</th></tr>';
+    e.sets.forEach((st, i) => {
+      const t = st.target, tg = [t.weight, t.reps && '× ' + t.reps, t.rpe && '@ ' + t.rpe].filter(Boolean).join(' ');
+      h += `<tr class="${st.done ? '' : 'skip'}"><td>${i + 1}${st.label ? ` <span class="small muted">${esc(st.label)}</span>` : ''}</td><td class="small">${esc(tg) || '–'}</td><td class="r">${st.done ? esc(fmtSet(st.actual)) : 'skipped'}</td></tr>`;
+    });
+    h += '</table>';
+    if (e.userNote) h += `<div class="small" style="margin-top:6px"><i>“${esc(e.userNote)}”</i></div>`;
+    h += '</div>';
+  }
+  h += '</div>';
+  h += `<div class="row"><button class="btn secondary grow" data-action="editSession" data-id="${s.id}">Edit workout</button><button class="btn danger" data-action="deleteSession" data-id="${s.id}">Delete</button></div>`;
+  return h;
+}
+const SET_CSV_HEADER = ['date', 'week', 'workout', 'exercise', 'set', 'set_type', 'target_weight', 'target_reps', 'target_rpe', 'actual_weight', 'actual_reps', 'actual_rpe', 'logged', 'est_1rm', 'program_note', 'set_note', 'your_note'];
+function sessionRows(s) {
+  const rows = [];
+  for (const e of s.entries) e.sets.forEach((st, i) => {
+    const a = st.actual || {};
+    rows.push([s.date, s.group || '', s.templateName || '', exName(e.exerciseId, e.exerciseName), i + 1, st.label || '', st.target.weight, st.target.reps, st.target.rpe,
+      st.done ? a.weight : '', st.done ? a.reps : '', st.done && a.rpe !== null ? a.rpe ?? '' : '', st.done ? 'yes' : 'no',
+      st.done && a.weight > 0 && a.reps > 0 ? r1(e1rm(a.weight, a.reps)) : '', i === 0 ? e.notes || '' : '', st.note || '', i === 0 ? e.userNote || '' : '']);
+  });
+  return rows;
+}
+function sessionText(s) {
+  let t = `${s.templateName || 'Workout'}${s.group ? ' (' + s.group + ')' : ''}\n${fmtDate(s.date, { dow: true, year: true })}\n`;
+  for (const e of s.entries) {
+    t += `\n${exName(e.exerciseId, e.exerciseName)}\n`;
+    e.sets.forEach((st, i) => {
+      const tg = [st.target.weight, st.target.reps && '×' + st.target.reps, st.target.rpe && '@' + st.target.rpe].filter(Boolean).join(' ');
+      t += `  ${i + 1}${st.label ? ' ' + st.label : ''}: ${st.done ? fmtSet(st.actual) : 'skipped'}${tg ? '  (target ' + tg + ')' : ''}\n`;
+    });
+    if (e.userNote) t += `  Note: ${e.userNote}\n`;
+  }
+  return t;
+}
+
+/* ---- progress ---- */
 function vProgress() {
   let h = '<h1>Progress</h1>';
   const rows = D.exercises.map(ex => {
-    const l = entriesFor(ex.id);
-    if (!l.length) return null;
-    const best = l.reduce((m, e) => e.e1 > m.e1 ? e : m, l[0]);
-    return { ex, last: l[l.length - 1], best, n: l.length, first: l[0] };
+    const l = entriesFor(ex.id); if (!l.length) return null;
+    return { ex, last: l[l.length - 1], best: l.reduce((m, e) => e.e1 > m.e1 ? e : m, l[0]), n: l.length, first: l[0] };
   }).filter(Boolean).sort((a, b) => a.last.date < b.last.date ? 1 : a.last.date > b.last.date ? -1 : a.ex.name.localeCompare(b.ex.name));
-  if (!rows.length) return h + '<div class="card empty">Submit a workout and your progress for each exercise will show up here.</div>';
+  if (!rows.length) return h + '<div class="card empty">Finish a workout and your progress for each exercise will show up here.</div>';
   h += '<div class="card list">';
   for (const r of rows) {
     const diff = r.n > 1 && r.first.e1 > 0 ? Math.round(r.best.e1 - r.first.e1) : null;
-    h += `<div class="item tap" data-action="openEx" data-id="${r.ex.id}"><div class="grow"><div class="b ellipsis">${esc(r.ex.name)}</div><div class="small muted">Last ${fmtW(r.last.weight)} × ${r.last.reps} · ${fmtDate(r.last.date)} · ${r.n} log${r.n > 1 ? 's' : ''}</div></div>
+    h += `<div class="item tap" data-action="openEx" data-id="${r.ex.id}"><div class="grow"><div class="b ellipsis">${esc(r.ex.name)}</div><div class="small muted ellipsis">Last ${esc(fmtSet(r.last))} · ${fmtDate(r.last.date)} · ${r.n} session${r.n > 1 ? 's' : ''}</div></div>
       <div style="text-align:right"><div class="b">${r.best.e1 > 0 ? Math.round(r.best.e1) : '–'}</div><div class="small ${diff > 0 ? 'up' : 'muted'}">${diff ? (diff > 0 ? '+' : '') + diff + ' e1RM' : 'best e1RM'}</div></div><span class="chev">›</span></div>`;
   }
   return h + '</div>';
 }
-
 function rangeCut(r) { return r === 'all' ? -Infinity : dayNum(today()) - ({ '30': 30, '90': 90, '180': 182, '365': 365 }[r]); }
-function rangeChips(cur, action) {
-  return `<div class="row wrap" style="gap:6px;margin:10px 0">${[['30', '1M'], ['90', '3M'], ['180', '6M'], ['365', '1Y'], ['all', 'All']].map(([v, l]) => `<button class="chip ${cur === v ? 'on' : ''}" data-action="${action}" data-v="${v}">${l}</button>`).join('')}</div>`;
-}
-
+const rangeChips = (cur, action) => `<div class="row wrap" style="gap:6px;margin:10px 0">${[['30', '1M'], ['90', '3M'], ['180', '6M'], ['365', '1Y'], ['all', 'All']].map(([v, l]) => `<button class="chip ${cur === v ? 'on' : ''}" data-action="${action}" data-v="${v}">${l}</button>`).join('')}</div>`;
 function vExercise() {
   const ex = exById(view.id);
   if (!ex) { view = { name: 'progress' }; return vProgress(); }
   const all = entriesFor(ex.id);
   let h = `<button class="back" data-action="tab" data-tab="progress">‹ Progress</button><div class="row between"><h1 class="grow" style="font-size:26px">${esc(ex.name)}</h1><button class="link" data-action="renameEx" data-id="${ex.id}">Rename</button></div>`;
-  if (!all.length) return h + '<div class="card empty">No logs yet for this exercise.</div>';
-  // PR flags (running best e1RM)
+  if (!all.length) return h + '<div class="card empty">No logged working sets yet for this exercise.</div>';
   let run = 0; all.forEach((e, i) => { e.pr = i > 0 && e.e1 > run + 1e-9; run = Math.max(run, e.e1); });
-  const cut = rangeCut(ui.range);
-  const inR = all.filter(e => dayNum(e.date) >= cut);
+  const cut = rangeCut(ui.range), inR = all.filter(e => dayNum(e.date) >= cut);
   h += `<div class="seg"><button class="${ui.metric === 'e1' ? 'on' : ''}" data-action="metric" data-v="e1">Est. 1RM</button><button class="${ui.metric === 'w' ? 'on' : ''}" data-action="metric" data-v="w">Top-set weight</button></div>`;
   h += rangeChips(ui.range, 'range');
-  const pts = inR.map(e => ({ x: dayNum(e.date), y: ui.metric === 'e1' ? r1(e.e1) : e.weight, tip: `${fmtDate(e.date)}: ${fmtW(e.weight)} × ${e.reps} (est. 1RM ${Math.round(e.e1)})` }));
-  h += `<div class="card">${chart([{ pts, kind: 'both', color: 'var(--accent)' }])}</div>`;
-  const best = all.reduce((m, e) => e.e1 > m.e1 ? e : m, all[0]);
-  const heavy = all.reduce((m, e) => e.weight > m.weight ? e : m, all[0]);
-  const f = inR[0], l = inR[inR.length - 1];
-  const delta = inR.length > 1 ? Math.round(l.e1 - f.e1) : null;
+  h += `<div class="card">${chart([{ pts: inR.map(e => ({ x: dayNum(e.date), y: ui.metric === 'e1' ? r1(e.e1) : e.weight, tip: `${fmtDate(e.date)}: ${fmtSet(e)} (est. 1RM ${Math.round(e.e1)})` })), kind: 'both', color: 'var(--accent)' }])}</div>`;
+  const best = all.reduce((m, e) => e.e1 > m.e1 ? e : m, all[0]), heavy = all.reduce((m, e) => e.weight > m.weight ? e : m, all[0]);
+  const delta = inR.length > 1 ? Math.round(inR[inR.length - 1].e1 - inR[0].e1) : null;
   h += `<div class="stats">
-    <div class="stat"><div class="k">Best est. 1RM</div><div class="v">${Math.round(best.e1)}</div><div class="s">${fmtW(best.weight)} × ${best.reps} · ${fmtDate(best.date)}</div></div>
-    <div class="stat"><div class="k">Heaviest top set</div><div class="v">${fmtW(heavy.weight)}</div><div class="s">× ${heavy.reps} · ${fmtDate(heavy.date)}</div></div>
+    <div class="stat"><div class="k">Best est. 1RM</div><div class="v">${Math.round(best.e1)}</div><div class="s">${esc(fmtSet(best))} · ${fmtDate(best.date)}</div></div>
+    <div class="stat"><div class="k">Heaviest set</div><div class="v">${fmtW(heavy.weight)}</div><div class="s">× ${heavy.reps} · ${fmtDate(heavy.date)}</div></div>
     <div class="stat"><div class="k">Change in range</div><div class="v ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${delta === null ? '–' : (delta > 0 ? '+' : '') + delta}</div><div class="s">est. 1RM, first to latest</div></div>
-    <div class="stat"><div class="k">Times logged</div><div class="v">${all.length}</div><div class="s">since ${fmtDate(all[0].date)}</div></div>
-  </div>`;
-  // rep records
+    <div class="stat"><div class="k">Sessions</div><div class="v">${all.length}</div><div class="s">since ${fmtDate(all[0].date)}</div></div></div>`;
   const byReps = {};
-  for (const e of all) if (!byReps[e.reps] || e.weight > byReps[e.reps].weight) byReps[e.reps] = e;
+  for (const s of sortedSessions()) for (const en of s.entries) if (en.exerciseId === ex.id) for (const st of workSets(en)) {
+    const r = st.actual.reps; if (!byReps[r] || st.actual.weight > byReps[r].weight) byReps[r] = { weight: st.actual.weight, rpe: st.actual.rpe, date: s.date };
+  }
   h += '<h2>Best weight at each rep count</h2><div class="card"><table><tr><th>Reps</th><th class="r">Weight</th><th class="r">Date</th></tr>';
-  Object.keys(byReps).map(Number).sort((a, b) => a - b).forEach(r => { const e = byReps[r]; h += `<tr><td>${r}</td><td class="r">${fmtW(e.weight)} ${unit()}</td><td class="r muted">${fmtDate(e.date)}</td></tr>`; });
+  Object.keys(byReps).map(Number).sort((a, b) => a - b).forEach(r => { const e = byReps[r]; h += `<tr><td>${r}</td><td class="r">${fmtW(e.weight)} ${unit()}${e.rpe ? ` <span class="small muted">@${e.rpe}</span>` : ''}</td><td class="r muted">${fmtDate(e.date)}</td></tr>`; });
   h += '</table></div>';
-  h += '<h2>Every top set</h2><div class="card"><table><tr><th>Date</th><th class="r">Top set</th><th class="r">Est. 1RM</th></tr>';
-  [...all].reverse().forEach(e => { h += `<tr data-action="openSession" data-id="${e.sessionId}" style="cursor:pointer"><td>${fmtDate(e.date)} ${e.pr ? '<span class="badge">PR</span>' : ''}</td><td class="r">${fmtW(e.weight)} × ${e.reps}</td><td class="r">${e.weight > 0 ? Math.round(e.e1) : '–'}</td></tr>`; });
-  h += '</table></div>';
-  h += `<p class="small muted" style="margin:6px 4px">Est. 1RM uses the Epley formula: weight × (1 + reps ÷ 30). It lets you compare sets with different rep counts, e.g. 225×5 vs 215×8. It gets less accurate above ~12 reps.</p>`;
+  h += '<h2>Best set each session</h2><div class="card"><table><tr><th>Date</th><th class="r">Best set</th><th class="r">e1RM</th></tr>';
+  [...all].reverse().forEach(e => { h += `<tr class="tap" data-action="openSession" data-id="${e.sessionId}"><td>${fmtDate(e.date)} ${e.pr ? '<span class="badge">PR</span>' : ''}<div class="small muted">${esc(e.workout || '')}</div></td><td class="r">${esc(fmtSet(e))}<div class="small muted">${e.nSets} working set${e.nSets > 1 ? 's' : ''}</div></td><td class="r">${e.weight > 0 ? Math.round(e.e1) : '–'}</td></tr>`; });
+  h += '</table></div><p class="small muted" style="margin:6px 4px">Est. 1RM uses the Epley formula: weight × (1 + reps ÷ 30), using your best working set each session (warm-ups are ignored). It gets less accurate above ~12 reps. Tap a row to see every set.</p>';
   return h;
 }
 
-/* ---- weight math ---- */
+/* ---- body weight ---- */
 function weightSeries() {
   const ws = [...D.weights].sort((a, b) => a.date < b.date ? -1 : 1).map(w => ({ ...w, d: dayNum(w.date) }));
-  ws.forEach((w, i) => { // 7-day rolling average: mean of entries within [d-6, d]
-    let s = 0, n = 0;
-    for (let j = i; j >= 0 && ws[j].d >= w.d - 6; j--) { s += ws[j].weight; n++; }
-    w.avg = s / n; w.avgN = n;
-  });
+  ws.forEach((w, i) => { let s = 0, n = 0; for (let j = i; j >= 0 && ws[j].d >= w.d - 6; j--) { s += ws[j].weight; n++; } w.avg = s / n; w.avgN = n; });
   return ws;
 }
 const mondayOf = s => { const [y, m, d] = s.split('-').map(Number); const dt = new Date(y, m - 1, d); dt.setDate(dt.getDate() - ((dt.getDay() + 6) % 7)); return ymd(dt); };
@@ -442,7 +1053,7 @@ function weeklyAverages(ws) {
   weeks.forEach((w, i) => { w.delta = i ? w.avg - weeks[i - 1].avg : null; w.gapWeeks = i ? Math.round((dayNum(w.week) - dayNum(weeks[i - 1].week)) / 7) : 0; });
   return weeks;
 }
-function trendPerWeek(ws, days) { // least-squares slope over the last N days, in units/week
+function trendPerWeek(ws, days) {
   if (!ws.length) return null;
   const end = ws[ws.length - 1].d, pts = ws.filter(w => w.d > end - days);
   if (pts.length < 3 || end - pts[0].d < 6) return null;
@@ -451,39 +1062,33 @@ function trendPerWeek(ws, days) { // least-squares slope over the last N days, i
   return sxx ? sxy / sxx * 7 : null;
 }
 const signed = (x, dp = 1) => (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x).toFixed(dp);
-
 function vWeight() {
-  const ws = weightSeries(), t = today();
-  const todayEntry = D.weights.find(w => w.date === t);
+  const ws = weightSeries(), t = today(), todayEntry = D.weights.find(w => w.date === t);
   const formDate = ui.wDate || t, formEntry = D.weights.find(w => w.date === formDate);
   let h = '<h1>Body weight</h1>';
   h += `<div class="card"><div class="row" style="align-items:flex-end"><div style="flex:1.1;min-width:0"><label class="lbl">Date</label><input type="date" id="wDate" value="${formDate}" max="${t}"></div><div style="flex:1;min-width:0"><label class="lbl">Weight (${unit()})</label><input id="wVal" inputmode="decimal" placeholder="${ws.length ? fmtW(ws[ws.length - 1].weight) : '150.0'}" value="${formEntry ? fmtW(formEntry.weight) : ''}"></div></div>
     <button class="btn block" style="margin-top:10px" data-action="saveWeight">${formEntry ? 'Update' : 'Log weight'}</button>
     <div class="small muted" style="margin-top:8px">${todayEntry ? `Today is logged: ${fmtW(todayEntry.weight)} ${unit()}.` : 'Not logged today yet.'} Missed a day? Change the date to fill it in.</div></div>`;
   if (!ws.length) return h + '<div class="card empty">Log your weight daily to see your 7-day average and weekly gain.</div>';
-  const last = ws[ws.length - 1];
-  const prevWin = ws.filter(w => w.d <= last.d - 7 && w.d >= last.d - 13);
-  const prevAvg = prevWin.length ? prevWin.reduce((a, w) => a + w.weight, 0) / prevWin.length : null;
-  const trend = trendPerWeek(ws, 28);
+  const last = ws[ws.length - 1], prevWin = ws.filter(w => w.d <= last.d - 7 && w.d >= last.d - 13);
+  const prevAvg = prevWin.length ? prevWin.reduce((a, w) => a + w.weight, 0) / prevWin.length : null, trend = trendPerWeek(ws, 28);
   h += `<div class="stats">
     <div class="stat"><div class="k">7-day average</div><div class="v">${fmtW(last.avg)}</div><div class="s">${last.avgN} weigh-in${last.avgN > 1 ? 's' : ''} through ${fmtDate(last.date)}</div></div>
     <div class="stat"><div class="k">vs. week before</div><div class="v ${prevAvg !== null ? (last.avg - prevAvg > 0 ? 'up' : 'down') : ''}">${prevAvg !== null ? signed(last.avg - prevAvg) : '–'}</div><div class="s">${prevAvg !== null ? `${unit()} (7-day avg vs prior 7 days)` : 'needs 2 weeks of data'}</div></div>
     <div class="stat"><div class="k">Avg gain per week</div><div class="v">${trend !== null ? signed(trend, 2) : '–'}</div><div class="s">${trend !== null ? `${unit()}/week, trend over last 4 weeks` : 'needs ~1 week of weigh-ins'}</div></div>
-    <div class="stat"><div class="k">Latest weigh-in</div><div class="v">${fmtW(last.weight)}</div><div class="s">${fmtDate(last.date)} · ${ws.length} total</div></div>
-  </div>`;
+    <div class="stat"><div class="k">Latest weigh-in</div><div class="v">${fmtW(last.weight)}</div><div class="s">${fmtDate(last.date)} · ${ws.length} total</div></div></div>`;
   h += rangeChips(ui.wRange, 'wRange');
   const cut = rangeCut(ui.wRange), inR = ws.filter(w => w.d >= cut);
   h += `<div class="card">${chart([
     { pts: inR.map(w => ({ x: w.d, y: w.weight, tip: `${fmtDate(w.date)}: ${fmtW(w.weight)} ${unit()} · 7-day avg ${fmtW(w.avg)}` })), kind: 'dots', color: 'var(--muted)', r: 3, fillOpacity: .55 },
     { pts: inR.map(w => ({ x: w.d, y: r1(w.avg) })), kind: 'line', color: 'var(--accent)', width: 3, tips: false }
   ])}<div class="legend"><span><i style="background:var(--muted)"></i>Daily</span><span><i style="background:var(--accent)"></i>7-day rolling avg</span></div></div>`;
-  const weeks = weeklyAverages(ws).reverse();
   h += '<h2>Weekly averages (Mon–Sun)</h2><div class="card"><table><tr><th>Week of</th><th class="r">Avg</th><th class="r">Change</th><th class="r">Days</th></tr>';
-  weeks.slice(0, 16).forEach(w => {
+  weeklyAverages(ws).reverse().slice(0, 16).forEach(w => {
     const d = w.delta === null ? '–' : `<span class="${w.delta > 0 ? 'up' : w.delta < 0 ? 'down' : ''}">${signed(w.delta)}</span>${w.gapWeeks > 1 ? `<span class="muted small"> (${w.gapWeeks} wk)</span>` : ''}`;
     h += `<tr><td>${fmtDate(w.week)}</td><td class="r">${fmtW(w.avg)}</td><td class="r">${d}</td><td class="r muted">${w.n}/7</td></tr>`;
   });
-  h += '</table></div><p class="small muted" style="margin:6px 4px">Daily weight can swing 2–3 lb from water and food, so compare averages, not single days. Weeks with missed days just average the days you logged.</p>';
+  h += '</table></div><p class="small muted" style="margin:6px 4px">Daily weight can swing 2–3 lb from water and food, so compare averages, not single days.</p>';
   h += '<h2>All weigh-ins</h2><div class="card list">';
   [...ws].reverse().slice(0, ui.wShown).forEach(w => {
     h += `<div class="item"><div class="grow"><div class="b">${fmtW(w.weight)} ${unit()}</div><div class="small muted">${fmtDate(w.date, { dow: true })} · 7-day avg ${fmtW(w.avg)}</div></div><button class="iconbtn" data-action="editWeight" data-date="${w.date}" aria-label="Edit">✎</button><button class="iconbtn del" data-action="deleteWeight" data-date="${w.date}" aria-label="Delete">✕</button></div>`;
@@ -493,33 +1098,36 @@ function vWeight() {
   return h;
 }
 
+/* ---- data ---- */
 function vData() {
-  const last = D.settings.lastBackup;
+  const last = D.settings.lastBackup, prog = D.templates.filter(t => t.program);
   let h = '<h1>Data</h1>';
-  if (!isStandalone()) h += `<div class="card banner"><div class="b">Install on your iPhone</div><div class="small muted">In Safari tap the Share button, then <b>Add to Home Screen</b>. It then opens full-screen and works offline.</div></div>`;
+  if (!isStandalone()) h += `<div class="card banner"><div class="b">Install on your iPhone</div><div class="small muted">In Safari tap Share, then <b>Add to Home Screen</b>. It opens full-screen and works offline.</div></div>`;
   h += '<h2>Backup &amp; restore</h2><div class="card">';
   h += `<div class="small muted" style="margin-bottom:10px">${D.sessions.length} workouts · ${D.weights.length} weigh-ins · ${D.exercises.length} exercises<br>${last ? 'Last backup: ' + new Date(last).toLocaleString() : 'Never backed up'}</div>`;
   h += `<button class="btn block" data-action="exportJson">Export full backup (.json)</button>
-    <p class="small muted" style="margin:6px 2px 12px">Choose <b>Save to Files</b> in the share sheet. This file restores everything.</p>
+    <p class="small muted" style="margin:6px 2px 12px">Choose <b>Save to Files</b> in the share sheet. This one file restores everything: workouts, program, weigh-ins.</p>
     <button class="btn secondary block" data-action="importJson">Import backup (.json)</button>
     <p class="small muted" style="margin:6px 2px 12px">Replaces the data on this phone with the backup. Your current data is kept so you can undo once.</p>`;
   try { if (localStorage.getItem(PREV_KEY)) h += `<button class="btn ghost block" data-action="undoImport" style="margin-bottom:12px">Undo last import</button>`; } catch (e) {}
-  h += `<div class="row"><button class="btn ghost grow" data-action="exportCsvW">Workouts .csv</button><button class="btn ghost grow" data-action="exportCsvB">Weights .csv</button></div>
-    <p class="small muted" style="margin:6px 2px 0">CSV files open in Excel, Numbers or Google Sheets. They're for viewing your data, not restoring it.</p></div>`;
+  h += `<div class="row"><button class="btn ghost grow" data-action="exportCsvW">All sets .csv</button><button class="btn ghost grow" data-action="exportCsvB">Weights .csv</button></div>
+    <p class="small muted" style="margin:6px 2px 0">CSV opens in Excel, Numbers or Google Sheets: one row per set with target vs. actual weight, reps and RPE.</p></div>`;
+  h += `<h2>Training program</h2><div class="card"><div class="b">${esc(D.programName)}</div><div class="small muted" style="margin-bottom:10px">${new Set(prog.map(t => t.group)).size} weeks · ${prog.length} workouts</div>
+    <button class="btn secondary block" data-action="importProgram">Load a new program (.csv)</button>
+    <p class="small muted" style="margin:6px 2px 12px">Same columns as your bulk sheet: Week, Day, Exercise, Sets × Reps, Load, RPE, Notes. Replaces the current program's workouts; your logged history stays.</p>
+    <button class="btn ghost block" data-action="restoreProgram">Restore original bulk program</button></div>`;
   h += '<h2>Exercises</h2><div class="card list">';
   [...D.exercises].sort((a, b) => a.name.localeCompare(b.name)).forEach(e => {
     const n = entriesFor(e.id).length;
-    h += `<div class="item"><div class="grow ellipsis">${esc(e.name)} <span class="small muted">· ${n} log${n === 1 ? '' : 's'}</span></div><button class="link" data-action="renameEx" data-id="${e.id}">Rename</button></div>`;
+    h += `<div class="item"><div class="grow ellipsis">${esc(e.name)} <span class="small muted">· ${n} session${n === 1 ? '' : 's'}</span></div><button class="link" data-action="renameEx" data-id="${e.id}">Rename</button></div>`;
   });
-  h += `</div><p class="small muted" style="margin:6px 4px">Renaming keeps all history. If you rename to a name that already exists, you can merge the two histories.</p>`;
-  h += `<h2>Settings</h2><div class="card"><label class="lbl">Weight +/− button step</label><div class="seg">${[2.5, 5, 10].map(s => `<button class="${D.settings.step == s ? 'on' : ''}" data-action="setStep" data-v="${s}">${s} ${unit()}</button>`).join('')}</div></div>`;
+  h += `</div><p class="small muted" style="margin:6px 4px">Renaming keeps all history. Renaming to a name that already exists merges the two.</p>`;
   h += `<button class="btn danger block" data-action="wipe" style="margin-top:20px">Erase all data</button>`;
   return h;
 }
 
 function render() {
-  const full = view.name === 'log';
-  $('#tabs').style.display = full ? 'none' : 'flex';
+  $('#tabs').style.display = view.name === 'log' ? 'none' : 'flex';
   const tab = { workouts: 'workouts', template: 'workouts', session: 'workouts', log: 'workouts', progress: 'progress', exercise: 'progress', weight: 'weight', data: 'data' }[view.name];
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   const fn = { workouts: vWorkouts, template: vTemplate, session: vSession, log: vLog, progress: vProgress, exercise: vExercise, weight: vWeight, data: vData }[view.name] || vWorkouts;
@@ -527,29 +1135,27 @@ function render() {
 }
 function go(v, keepScroll) { view = v; render(); if (!keepScroll) window.scrollTo(0, 0); }
 
-/* ============ export / import ============ */
+/* ================= export helpers ================= */
 async function exportFile(name, text, mime) {
   const blob = new Blob([text], { type: mime });
   try {
     const file = new File([blob], name, { type: mime });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: name });
-      return true;
-    }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return true; }
   } catch (e) { if (e && e.name === 'AbortError') return false; }
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
   return true;
 }
-const csvCell = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-const csv = rows => rows.map(r => r.map(csvCell).join(',')).join('\n');
+const slug = s => String(s || 'workout').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 40);
 
-/* ============ actions ============ */
+/* ================= actions ================= */
 function startDraft(dr) {
-  if (D.draft && !confirm(`You have an unfinished workout (${D.draft.templateName}). Replace it?`)) return false;
-  D.draft = dr; save(); go({ name: 'log' }); return true;
+  if (D.draft && !confirm(`You have an unfinished workout (${D.draft.templateName}). Replace it?`)) return;
+  D.draft = dr; save(); go({ name: 'log' });
 }
+const curTpl = () => D.templates.find(x => x.id === view.id);
+const copySetTargets = s => ({ label: s.label, warmup: !!s.warmup, note: '', target: { ...s.target } });
 const actions = {
   tab: el => go({ name: el.dataset.tab }),
   tip: el => { const w = el.closest('.chartwrap'); if (w) w.querySelector('.tip').textContent = el.dataset.tip; },
@@ -558,80 +1164,105 @@ const actions = {
   resume: () => go({ name: 'log' }),
   start: el => {
     const t = D.templates.find(x => x.id === el.dataset.id); if (!t) return;
-    if (!t.exerciseIds.length) { toast('Add exercises to this template first', true); return; }
-    startDraft({
-      mode: 'new', templateId: t.id, templateName: t.name, date: today(), startedAt: Date.now(),
-      items: t.exerciseIds.map(id => { const l = lastTop(id); return { exerciseId: id, weight: l ? fmtW(l.weight) : '', reps: l ? String(l.reps) : '', done: false }; })
-    });
+    if (!t.exercises.length) { toast('Add exercises to this workout first', true); return; }
+    const t0 = today(), recent = t.date && t.date < t0 && dayNum(t0) - dayNum(t.date) <= 6;
+    startDraft({ mode: 'new', templateId: t.id, templateName: t.name, group: t.group || null, plannedDate: t.date || null, date: recent ? t.date : t0, startedAt: Date.now(),
+      items: t.exercises.map(x => ({ exerciseId: x.exerciseId, notes: x.notes || '', userNote: '', editing: false,
+        sets: x.sets.map(s => ({ label: s.label, warmup: !!s.warmup, note: s.note || '', target: { ...s.target }, actual: { weight: '', reps: '', rpe: '' }, done: false })) })) });
   },
-  newTpl: () => { const t = { id: uid(), name: 'New template', exerciseIds: [] }; D.templates.push(t); save(); go({ name: 'template', id: t.id }); setTimeout(() => { const i = $('#tplName'); if (i) { i.focus(); i.select(); } }, 50); },
+  newTpl: () => { const t = { id: uid(), name: 'New workout', group: null, date: null, program: false, exercises: [] }; D.templates.push(t); save(); go({ name: 'template', id: t.id }); setTimeout(() => { const i = $('#tplName'); if (i) { i.focus(); i.select(); } }, 50); },
   editTpl: el => go({ name: 'template', id: el.dataset.id }),
-  tplMove: el => { const t = D.templates.find(x => x.id === view.id), i = +el.dataset.i, j = i + +el.dataset.d; if (j < 0 || j >= t.exerciseIds.length) return; [t.exerciseIds[i], t.exerciseIds[j]] = [t.exerciseIds[j], t.exerciseIds[i]]; save(); go(view, true); },
-  tplRemove: el => { const t = D.templates.find(x => x.id === view.id); t.exerciseIds.splice(+el.dataset.i, 1); save(); go(view, true); },
+  tplMove: el => { const t = curTpl(), i = +el.dataset.ei, j = i + +el.dataset.d; if (j < 0 || j >= t.exercises.length) return; [t.exercises[i], t.exercises[j]] = [t.exercises[j], t.exercises[i]]; save(); go(view, true); },
+  tplRemove: el => { const t = curTpl(), x = t.exercises[+el.dataset.ei]; if (!confirm(`Remove ${exName(x.exerciseId)} from this workout? (History is kept.)`)) return; t.exercises.splice(+el.dataset.ei, 1); save(); go(view, true); },
+  tplAddSet: el => { const x = curTpl().exercises[+el.dataset.ei], l = x.sets[x.sets.length - 1]; x.sets.push(l ? copySetTargets(l) : { label: '', warmup: false, note: '', target: blankTarget() }); save(); go(view, true); },
+  tplRemoveSet: el => { const x = curTpl().exercises[+el.dataset.ei]; x.sets.splice(+el.dataset.si, 1); save(); go(view, true); },
   tplAdd: () => {
-    const inp = $('#tplAdd'), t = D.templates.find(x => x.id === view.id), ex = findOrCreateExercise(inp.value);
-    if (!ex) { inp.focus(); return; }
-    if (t.exerciseIds.includes(ex.id)) { toast(`${ex.name} is already in this template`, true); return; }
-    t.exerciseIds.push(ex.id); save(); go(view, true); toast(`Added ${ex.name}`);
+    const inp = $('#tplAdd'), t = curTpl(), ex = findOrCreateExercise(inp.value); if (!ex) { inp.focus(); return; }
+    if (t.exercises.some(x => x.exerciseId === ex.id)) { toast(`${ex.name} is already in this workout`, true); return; }
+    t.exercises.push({ exerciseId: ex.id, notes: '', sets: [1, 2, 3].map(() => ({ label: '', warmup: false, note: '', target: blankTarget() })) });
+    save(); go(view, true); toast(`Added ${ex.name}`);
   },
-  tplDelete: () => { const t = D.templates.find(x => x.id === view.id); if (!confirm(`Delete template "${t.name}"? Your workout history stays.`)) return; D.templates = D.templates.filter(x => x !== t); save(); go({ name: 'workouts' }); },
+  tplDelete: () => { const t = curTpl(); if (!confirm(`Delete "${t.name}"? Your logged history stays.`)) return; D.templates = D.templates.filter(x => x !== t); save(); go({ name: 'workouts' }); },
   openSession: el => go({ name: 'session', id: el.dataset.id }),
   openEx: el => go({ name: 'exercise', id: el.dataset.id }),
   editSession: el => {
     const s = D.sessions.find(x => x.id === el.dataset.id); if (!s) return;
-    startDraft({ mode: 'edit', sessionId: s.id, templateId: s.templateId, templateName: s.templateName || 'Workout', date: s.date, startedAt: Date.now(),
-      items: s.entries.map(e => ({ exerciseId: e.exerciseId, weight: fmtW(e.weight), reps: String(e.reps), done: true, adhoc: true })) });
+    startDraft({ mode: 'edit', sessionId: s.id, templateId: s.templateId, templateName: s.templateName || 'Workout', group: s.group || null, plannedDate: null, date: s.date, startedAt: Date.now(),
+      items: s.entries.map(e => ({ exerciseId: e.exerciseId, notes: e.notes || '', userNote: e.userNote || '', editing: false,
+        sets: e.sets.map(st => ({ label: st.label, warmup: !!st.warmup, note: st.note || '', target: { ...st.target },
+          actual: st.done ? { weight: fmtW(st.actual.weight), reps: String(st.actual.reps), rpe: st.actual.rpe === null || st.actual.rpe === undefined ? '' : String(st.actual.rpe) } : { weight: '', reps: '', rpe: '' }, done: !!st.done })) })) });
   },
   deleteSession: el => { if (!confirm('Delete this workout? This cannot be undone (unless you have a backup).')) return; D.sessions = D.sessions.filter(s => s.id !== el.dataset.id); save(); toast('Workout deleted'); go({ name: 'workouts' }); },
   leaveLog: () => { const dr = D.draft; go(dr && dr.mode === 'edit' && D.sessions.some(s => s.id === dr.sessionId) ? { name: 'session', id: dr.sessionId } : { name: 'workouts' }); },
-  check: el => {
-    const i = +el.dataset.idx, it = D.draft.items[i];
-    if (!it.done && !validEntry(it)) { toast('Enter weight and reps first', true); return; }
-    it.done = !it.done; save(); refreshCard(i);
+  checkSet: el => {
+    const ei = +el.dataset.ei, si = +el.dataset.si, it = D.draft.items[ei], s = it.sets[si];
+    if (s.done) { s.done = false; save(); refreshSet(ei, si); return; }
+    const L = lastEntry(it.exerciseId, D.draft.templateName, D.draft.sessionId), ls = L && L.entry.sets[si] && L.entry.sets[si].done ? L.entry.sets[si] : null;
+    if (String(s.actual.weight).trim() === '') s.actual.weight = suggestWeight(s, ls);
+    if (String(s.actual.reps).trim() === '') s.actual.reps = suggestReps(s);
+    const row = app.querySelector(`.ex[data-ei="${ei}"] .set[data-si="${si}"]`);
+    row.querySelector('[data-af="weight"]').value = s.actual.weight; row.querySelector('[data-af="reps"]').value = s.actual.reps;
+    if (!validActual(s.actual)) {
+      save();
+      const miss = String(s.actual.weight).trim() === '' ? 'weight' : !/^\d+$/.test(String(s.actual.reps).trim()) ? 'reps' : 'a valid RPE (1–10)';
+      toast(`Set ${si + 1}: enter ${miss}`, true);
+      const f = row.querySelector(miss === 'weight' ? '[data-af="weight"]' : miss === 'reps' ? '[data-af="reps"]' : '[data-af="rpe"]'); if (f) f.focus();
+      return;
+    }
+    s.done = true; save(); refreshSet(ei, si);
   },
-  step: el => {
-    const i = +el.dataset.idx, it = D.draft.items[i], f = el.dataset.f, dir = +el.dataset.d;
-    if (f === 'weight') { const cur = num(it.weight); it.weight = fmtW(Math.max(0, (isFinite(cur) ? cur : 0) + dir * D.settings.step)); }
-    else { const cur = parseInt(it.reps, 10); it.reps = String(Math.max(1, (isFinite(cur) ? cur : 0) + dir)); }
-    it.done = validEntry(it); save();
-    app.querySelector(`.ex[data-idx="${i}"] input[data-f="${f}"]`).value = it[f];
-    refreshCard(i);
+  toggleTargets: el => { const it = D.draft.items[+el.dataset.ei]; it.editing = !it.editing; save(); rerenderCard(+el.dataset.ei); },
+  addSet: el => {
+    const ei = +el.dataset.ei, it = D.draft.items[ei], l = it.sets[it.sets.length - 1];
+    it.sets.push({ ...(l ? copySetTargets(l) : { label: '', warmup: false, note: '', target: blankTarget() }), actual: { weight: '', reps: '', rpe: '' }, done: false });
+    save(); rerenderCard(ei);
   },
+  removeSet: el => {
+    const ei = +el.dataset.ei, it = D.draft.items[ei], s = it.sets[+el.dataset.si];
+    if (s.done && !confirm('This set is already logged. Remove it?')) return;
+    it.sets.splice(+el.dataset.si, 1); save(); rerenderCard(ei);
+  },
+  removeEx: el => { const it = D.draft.items[+el.dataset.ei]; if (!confirm(`Remove ${exName(it.exerciseId)} from this workout?`)) return; D.draft.items.splice(+el.dataset.ei, 1); save(); go(view, true); },
   logAdd: () => {
     const inp = $('#logAdd'), ex = findOrCreateExercise(inp.value); if (!ex) { inp.focus(); return; }
     if (D.draft.items.some(it => it.exerciseId === ex.id)) { toast(`${ex.name} is already in this workout`, true); return; }
-    const l = lastTop(ex.id, D.draft.sessionId);
-    D.draft.items.push({ exerciseId: ex.id, weight: l ? fmtW(l.weight) : '', reps: l ? String(l.reps) : '', done: false, adhoc: true });
+    const L = lastEntry(ex.id, null, D.draft.sessionId), n = L ? Math.max(1, L.entry.sets.filter(s => s.done).length) : 3;
+    D.draft.items.push({ exerciseId: ex.id, notes: '', userNote: '', editing: false, sets: Array.from({ length: n }, () => ({ label: '', warmup: false, note: '', target: blankTarget(), actual: { weight: '', reps: '', rpe: '' }, done: false })) });
     save(); go(view, true); toast(`Added ${ex.name}`);
   },
-  logRemove: el => { D.draft.items.splice(+el.dataset.idx, 1); save(); go(view, true); },
   discard: () => {
     const dr = D.draft;
-    if (!confirm(dr.mode === 'edit' ? 'Discard your changes to this workout?' : 'Discard this workout? Entries you typed will be lost.')) return;
+    if (!confirm(dr.mode === 'edit' ? 'Discard your changes to this workout?' : 'Discard this workout? Sets you logged will be lost.')) return;
     D.draft = null; save(); go(dr.mode === 'edit' ? { name: 'session', id: dr.sessionId } : { name: 'workouts' });
   },
   submit: () => {
     const dr = D.draft;
     if (!dr.date || dr.date > today()) { toast('Pick a valid workout date', true); return; }
-    const done = dr.items.filter(it => it.done), bad = done.find(it => !validEntry(it));
-    if (bad) { toast(`Check ${exName(bad.exerciseId)}: it needs weight and reps`, true); return; }
-    if (!done.length) { toast('Tap ✓ on at least one exercise first', true); return; }
-    const left = dr.items.length - done.length;
-    if (left && !confirm(`${left} exercise${left > 1 ? 's are' : ' is'} not checked off and will be left out. Submit anyway?`)) return;
+    for (const it of dr.items) for (let i = 0; i < it.sets.length; i++) if (it.sets[i].done && !validActual(it.sets[i].actual)) { toast(`Check ${exName(it.exerciseId)} set ${i + 1}`, true); return; }
+    const all = dr.items.flatMap(i => i.sets), done = all.filter(s => s.done).length;
+    if (!done) { toast('Log at least one set first', true); return; }
+    if (done < all.length && !confirm(`${all.length - done} set${all.length - done > 1 ? 's are' : ' is'} not logged and will be saved as skipped. Finish anyway?`)) return;
     let prs = 0;
-    const entries = done.map(it => {
-      const w = num(it.weight), r = parseInt(it.reps, 10), b = bestE1(it.exerciseId, dr.sessionId);
-      if (b && e1rm(w, r) > b + 1e-9) prs++;
-      return { exerciseId: it.exerciseId, exerciseName: exName(it.exerciseId), weight: w, reps: r };
+    const entries = dr.items.map(it => {
+      const sets = it.sets.map(s => ({ label: s.label, warmup: !!s.warmup, note: s.note || '', target: { ...s.target },
+        actual: s.done ? { weight: num(s.actual.weight), reps: parseInt(s.actual.reps, 10), rpe: String(s.actual.rpe).trim() === '' ? null : num(s.actual.rpe) } : { weight: null, reps: null, rpe: null }, done: !!s.done }));
+      const e = { exerciseId: it.exerciseId, exerciseName: exName(it.exerciseId), notes: it.notes || '', userNote: (it.userNote || '').trim(), sets };
+      const b = bestSet(e), best = bestE1(it.exerciseId, dr.sessionId); if (b && best && b.e1 > best + 1e-9) prs++;
+      return e;
     });
-    let sid;
-    const existing = dr.mode === 'edit' && D.sessions.find(s => s.id === dr.sessionId);
-    if (existing) { existing.date = dr.date; existing.entries = entries; existing.updatedAt = Date.now(); sid = existing.id; }
-    else { sid = uid(); D.sessions.push({ id: sid, date: dr.date, templateId: dr.templateId, templateName: dr.templateName, entries, createdAt: Date.now() }); }
+    let sid; const ex = dr.mode === 'edit' && D.sessions.find(s => s.id === dr.sessionId);
+    if (ex) { ex.date = dr.date; ex.entries = entries; ex.updatedAt = Date.now(); sid = ex.id; }
+    else { sid = uid(); D.sessions.push({ id: sid, date: dr.date, templateId: dr.templateId, templateName: dr.templateName, group: dr.group || null, entries, createdAt: Date.now() }); }
     D.draft = null;
     if (!save()) return;
     toast((dr.mode === 'edit' ? 'Changes saved' : 'Workout saved') + (prs ? ` · ${prs} new PR${prs > 1 ? 's' : ''}!` : ''));
-    go(dr.mode === 'edit' ? { name: 'session', id: sid } : { name: 'workouts' });
+    go({ name: 'session', id: sid });
+  },
+  exportSessionCsv: el => { const s = D.sessions.find(x => x.id === el.dataset.id); exportFile(`liftlog-${s.date}-${slug(s.templateName)}.csv`, toCsv([SET_CSV_HEADER, ...sessionRows(s)]), 'text/csv'); },
+  copySession: async el => {
+    const s = D.sessions.find(x => x.id === el.dataset.id), text = sessionText(s);
+    try { await navigator.clipboard.writeText(text); toast('Copied. Paste it anywhere'); }
+    catch (e) { exportFile(`liftlog-${s.date}-${slug(s.templateName)}.txt`, text, 'text/plain'); }
   },
   metric: el => { ui.metric = el.dataset.v; go(view, true); },
   range: el => { ui.range = el.dataset.v; go(view, true); },
@@ -644,7 +1275,7 @@ const actions = {
     if (other) {
       if (!confirm(`"${other.name}" already exists. Merge "${ex.name}" into it? All history will be combined.`)) return;
       for (const s of D.sessions) for (const en of s.entries) if (en.exerciseId === ex.id) { en.exerciseId = other.id; en.exerciseName = other.name; }
-      for (const t of D.templates) { t.exerciseIds = t.exerciseIds.map(id => id === ex.id ? other.id : id).filter((id, i, a) => a.indexOf(id) === i); }
+      for (const t of D.templates) for (const x of t.exercises) if (x.exerciseId === ex.id) x.exerciseId = other.id;
       if (D.draft) D.draft.items.forEach(it => { if (it.exerciseId === ex.id) it.exerciseId = other.id; });
       D.exercises = D.exercises.filter(e => e !== ex);
       save(); toast('Merged'); if (view.name === 'exercise') view.id = other.id; go(view, true); return;
@@ -660,61 +1291,74 @@ const actions = {
     const ex = D.weights.find(x => x.date === date);
     if (ex) ex.weight = w; else D.weights.push({ date, weight: w });
     if (!save()) return;
-    ui.wDate = null; document.activeElement && document.activeElement.blur();
+    ui.wDate = null; if (document.activeElement) document.activeElement.blur();
     toast(ex ? `Updated ${fmtDate(date)}` : `Logged ${fmtW(w)} ${unit()}`); go(view, true);
   },
   editWeight: el => { ui.wDate = el.dataset.date; go(view); setTimeout(() => { const i = $('#wVal'); if (i) i.focus(); }, 50); },
   deleteWeight: el => { if (!confirm(`Delete the weigh-in for ${fmtDate(el.dataset.date)}?`)) return; D.weights = D.weights.filter(w => w.date !== el.dataset.date); save(); go(view, true); },
   exportJson: async () => {
-    const ok = await exportFile(`liftlog-backup-${today()}.json`, JSON.stringify({ app: 'LiftLog', exportedAt: new Date().toISOString(), data: D }, null, 1), 'application/json');
+    const ok = await exportFile(`liftlog-backup-${today()}.json`, JSON.stringify({ app: 'LiftLog', exportedAt: new Date().toISOString(), data: D }), 'application/json');
     if (ok) { D.settings.lastBackup = Date.now(); save(); toast('Backup exported'); go(view, true); }
   },
   exportCsvW: () => {
-    const rows = [['date', 'workout', 'exercise', `weight_${unit()}`, 'reps', 'est_1rm']];
-    for (const s of sortedSessions()) for (const e of s.entries) rows.push([s.date, s.templateName || '', exName(e.exerciseId, e.exerciseName), e.weight, e.reps, e.weight > 0 ? r1(e1rm(e.weight, e.reps)) : '']);
-    exportFile(`liftlog-workouts-${today()}.csv`, csv(rows), 'text/csv');
+    const rows = [SET_CSV_HEADER]; for (const s of sortedSessions()) rows.push(...sessionRows(s));
+    exportFile(`liftlog-all-sets-${today()}.csv`, toCsv(rows), 'text/csv');
   },
   exportCsvB: () => {
-    const rows = [['date', `weight_${unit()}`, 'rolling_7day_avg']];
-    for (const w of weightSeries()) rows.push([w.date, w.weight, r1(w.avg)]);
-    exportFile(`liftlog-weights-${today()}.csv`, csv(rows), 'text/csv');
+    const rows = [['date', `weight_${unit()}`, 'rolling_7day_avg']]; for (const w of weightSeries()) rows.push([w.date, w.weight, r1(w.avg)]);
+    exportFile(`liftlog-weights-${today()}.csv`, toCsv(rows), 'text/csv');
   },
   importJson: () => $('#importFile').click(),
+  importProgram: () => $('#importProgram').click(),
+  restoreProgram: () => {
+    if (!confirm('Restore the original bulk program? This replaces the program workouts (including any target edits you made). Logged history stays.')) return;
+    D.templates = [...buildProgram(PROGRAM_CSV, D.exercises, 2026), ...D.templates.filter(t => !t.program)];
+    D.programName = DEFAULT_PROGRAM_NAME; save(); toast('Program restored'); go({ name: 'workouts' });
+  },
   undoImport: () => {
     let prev; try { prev = JSON.parse(localStorage.getItem(PREV_KEY)); } catch (e) {}
     if (!valid(prev)) { toast('Nothing to undo', true); return; }
     if (!confirm('Restore the data you had before the last import?')) return;
-    D = normalize(prev); save(); try { localStorage.removeItem(PREV_KEY); } catch (e) {}
+    D = normalize(migrate(prev)); save(); try { localStorage.removeItem(PREV_KEY); } catch (e) {}
     toast('Import undone'); go({ name: 'data' });
   },
-  setStep: el => { D.settings.step = +el.dataset.v; save(); go(view, true); },
   wipe: () => {
-    if (!confirm('Erase ALL workouts, weigh-ins and templates on this phone?')) return;
+    if (!confirm('Erase ALL workouts, weigh-ins and edits on this phone?')) return;
     if (!confirm('Are you sure? Export a backup first if you might want it back.')) return;
     D = defaultData(); save(); toast('All data erased'); go({ name: 'workouts' });
   }
 };
 
+/* ================= events ================= */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-action]'); if (!el || el.disabled) return;
-  const fn = actions[el.dataset.action]; if (fn) { e.preventDefault(); fn(el); }
+  const fn = actions[el.dataset.action]; if (fn) { if (el.tagName !== 'SUMMARY') e.preventDefault(); fn(el); }
 });
 document.addEventListener('input', e => {
-  const el = e.target;
-  if (view.name === 'log' && el.dataset.f && D.draft) {
-    const i = +el.closest('[data-idx]').dataset.idx, it = D.draft.items[i];
-    it[el.dataset.f] = el.value; it.done = validEntry(it); save(); refreshCard(i);
-  } else if (el.id === 'logDate' && D.draft) { D.draft.date = el.value; save(); }
+  const el = e.target, ds = el.dataset;
+  if (view.name === 'log' && D.draft) {
+    if (ds.af !== undefined) {
+      const ei = +ds.ei, si = +ds.si, s = D.draft.items[ei].sets[si];
+      s.actual[ds.af] = el.value; s.done = validActual(s.actual); save(); refreshSet(ei, si);
+    } else if (ds.tf !== undefined) { D.draft.items[+ds.ei].sets[+ds.si].target[ds.tf] = el.value; save(); }
+    else if (ds.un !== undefined) { D.draft.items[+ds.un].userNote = el.value; save(); }
+    else if (el.id === 'logDate') { D.draft.date = el.value; save(); }
+  } else if (view.name === 'template') {
+    const t = curTpl(); if (!t) return;
+    if (ds.ts !== undefined) { t.exercises[+ds.ei].sets[+ds.si].target[ds.ts] = el.value; save(); }
+    else if (ds.tn !== undefined) { t.exercises[+ds.tn].notes = el.value; save(); }
+    else if (el.id === 'tplName') { t.name = el.value.trim() || 'Untitled'; save(); }
+  }
 });
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.id === 'tplName') { const t = D.templates.find(x => x.id === view.id); if (t) { t.name = el.value.trim() || 'Untitled'; save(); } }
+  if (view.name === 'log' && el.dataset.tf !== undefined) refreshTargetText(+el.dataset.ei, +el.dataset.si);
   else if (el.id === 'wDate') { ui.wDate = el.value; go(view, true); }
 });
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
+  if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA') return;
   const id = e.target.id;
-  if (id === 'tplAdd') actions.tplAdd(); else if (id === 'logAdd') actions.logAdd(); else if (id === 'wVal') actions.saveWeight(); else if (id === 'tplName') e.target.blur();
+  if (id === 'tplAdd') actions.tplAdd(); else if (id === 'logAdd') actions.logAdd(); else if (id === 'wVal') actions.saveWeight(); else e.target.blur();
 });
 $('#importFile').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -723,17 +1367,23 @@ $('#importFile').addEventListener('change', async e => {
   if (!valid(d)) { toast("That file isn't a valid LiftLog backup", true); return; }
   if (!confirm(`Replace the data on this phone (${D.sessions.length} workouts, ${D.weights.length} weigh-ins) with this backup (${d.sessions.length} workouts, ${d.weights.length} weigh-ins)?`)) return;
   try { localStorage.setItem(PREV_KEY, JSON.stringify(D)); } catch (err) {}
-  D = normalize(d); D.settings.lastBackup = Date.now(); save();
+  D = normalize(migrate(d)); D.settings.lastBackup = Date.now(); save();
   toast('Backup restored'); go({ name: 'data' });
 });
-
-// Re-render the Weight tab's "today" text if the app sits open past midnight
-document.addEventListener('visibilitychange', () => { if (!document.hidden && view.name !== 'log') render(); });
+$('#importProgram').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let templates; const exs = D.exercises.slice();
+  try { templates = buildProgram(await f.text(), exs); } catch (err) { toast("Couldn't read that program: " + err.message, true); return; }
+  if (!templates.length) { toast('No workouts found in that file', true); return; }
+  const weeks = new Set(templates.map(t => t.group)).size;
+  if (!confirm(`Load "${f.name}" (${weeks} weeks, ${templates.length} workouts)? It replaces the current program's workouts. Logged history stays.`)) return;
+  D.exercises = exs; D.templates = [...templates, ...D.templates.filter(t => !t.program)];
+  D.programName = f.name.replace(/\.csv$/i, '').replace(/[_]+/g, ' '); save(); toast('Program loaded'); go({ name: 'workouts' });
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (view.name === 'workouts' || view.name === 'weight')) render(); });
 
 render();
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
