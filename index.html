@@ -523,7 +523,11 @@ function fmtDate(s, o = {}) {
   return out;
 }
 function relDay(s) { const n = dayNum(s) - dayNum(today()); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : fmtDate(s, { dow: true }); }
-const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : NaN; };
+// Accepts any keyboard: full-width digits (９), commas as decimals (9,5), and extra text like "185 lb" or "@9"
+const nfkc = v => String(v ?? '').normalize('NFKC').trim();
+const num = v => { const m = nfkc(v).replace(/,/g, '.').match(/\d+(?:\.\d+)?|\.\d+/); return m ? parseFloat(m[0]) : NaN; };
+const intOf = v => { const m = nfkc(v).match(/^\D*(\d+)\D*$/); return m ? parseInt(m[1], 10) : NaN; };
+const rpeOk = v => { const t = nfkc(v); return !t || (num(t) >= 1 && num(t) <= 10); };
 const isNum = s => /^\s*\d+(\.\d+)?\s*$/.test(String(s ?? ''));
 const r1 = x => Math.round(x * 10) / 10;
 const fmtW = x => (x === null || x === undefined || x === '' || !isFinite(x)) ? '' : (Math.round(x * 10) / 10).toString();
@@ -724,12 +728,15 @@ function lastEntry(exId, templateName, excl) { // prefer same workout day (e.g. 
   return any;
 }
 const tplSessions = t => D.sessions.filter(s => s.templateId === t.id).sort((a, b) => a.date < b.date ? 1 : -1);
-function validActual(a) {
-  const w = num(a.weight), r = String(a.reps).trim(), rp = String(a.rpe ?? '').trim();
-  if (!(w >= 0 && w < 2000) || !/^\d+$/.test(r) || +r > 100) return false;
-  if (rp && !(num(rp) >= 1 && num(rp) <= 10)) return false;
-  return true;
+function actualProblem(a) { // returns [field, message] or null
+  if (nfkc(a.weight) === '') return ['weight', 'enter the weight'];
+  const w = num(a.weight); if (!(w >= 0 && w < 2000)) return ['weight', 'the weight isn\'t a number'];
+  if (nfkc(a.reps) === '') return ['reps', 'enter the reps'];
+  const r = intOf(a.reps); if (!(r >= 0 && r <= 100)) return ['reps', 'reps must be a whole number'];
+  if (!rpeOk(a.rpe)) return ['rpe', 'RPE must be a number from 1 to 10'];
+  return null;
 }
+function validActual(a) { return !actualProblem(a); }
 function suggestWeight(s, ls) {
   const t = String(s.target.weight || '').trim();
   if (isNum(t)) return t;
@@ -877,7 +884,7 @@ function setRow(it, ei, s, si, L) {
       <input data-tf="reps" data-ei="${ei}" data-si="${si}" value="${esc(t.reps)}" placeholder="reps" aria-label="Target reps">
       <input data-tf="rpe" data-ei="${ei}" data-si="${si}" value="${esc(t.rpe)}" placeholder="RPE" aria-label="Target RPE">
       <button class="iconbtn del" data-action="removeSet" data-ei="${ei}" data-si="${si}" aria-label="Remove set">✕</button></div>`;
-  const rpeBad = String(s.actual.rpe).trim() && !(num(s.actual.rpe) >= 1 && num(s.actual.rpe) <= 10);
+  const rpeBad = !rpeOk(s.actual.rpe);
   h += `<div class="set-in">
       <input data-af="weight" data-ei="${ei}" data-si="${si}" inputmode="decimal" value="${esc(s.actual.weight)}" placeholder="${esc(suggestWeight(s, ls) || 'lb')}" aria-label="Actual weight">
       <input data-af="reps" data-ei="${ei}" data-si="${si}" inputmode="numeric" pattern="[0-9]*" value="${esc(s.actual.reps)}" placeholder="${esc(t.reps || 'reps')}" aria-label="Actual reps">
@@ -887,7 +894,7 @@ function setRow(it, ei, s, si, L) {
   return h + '</div>';
 }
 function cardFoot(it) {
-  const b = bestSet({ sets: it.sets.map(s => s.done && validActual(s.actual) ? { ...s, actual: { weight: num(s.actual.weight), reps: parseInt(s.actual.reps, 10), rpe: s.actual.rpe } } : { ...s, done: false }) });
+  const b = bestSet({ sets: it.sets.map(s => s.done && validActual(s.actual) ? { ...s, actual: { weight: num(s.actual.weight), reps: intOf(s.actual.reps), rpe: s.actual.rpe } } : { ...s, done: false }) });
   const nd = it.sets.filter(s => s.done).length;
   if (!b) return `${nd}/${it.sets.length} sets logged`;
   const best = bestE1(it.exerciseId, D.draft.sessionId);
@@ -931,8 +938,8 @@ function refreshSet(ei, si) {
   const it = D.draft.items[ei], s = it.sets[si], card = app.querySelector(`.ex[data-ei="${ei}"]`); if (!card) return;
   const row = card.querySelector(`.set[data-si="${si}"]`);
   row.classList.toggle('done', !!s.done);
-  const rp = row.querySelector('input[data-af="rpe"]'), v = String(s.actual.rpe).trim();
-  rp.classList.toggle('bad', !!v && !(num(v) >= 1 && num(v) <= 10));
+  const prob = actualProblem(s.actual), typed = f => nfkc(s.actual[f]) !== '';
+  ['weight', 'reps', 'rpe'].forEach(f => row.querySelector(`input[data-af="${f}"]`).classList.toggle('bad', !!prob && prob[0] === f && typed(f)));
   card.classList.toggle('alldone', it.sets.every(x => x.done));
   card.querySelector('.ex-foot').innerHTML = cardFoot(it);
   updateSubmit();
@@ -1232,9 +1239,9 @@ const actions = {
     row.querySelector('[data-af="weight"]').value = s.actual.weight; row.querySelector('[data-af="reps"]').value = s.actual.reps;
     if (!validActual(s.actual)) {
       save();
-      const miss = String(s.actual.weight).trim() === '' ? 'weight' : !/^\d+$/.test(String(s.actual.reps).trim()) ? 'reps' : 'a valid RPE (1–10)';
-      toast(`Set ${si + 1}: enter ${miss}`, true);
-      const f = row.querySelector(miss === 'weight' ? '[data-af="weight"]' : miss === 'reps' ? '[data-af="reps"]' : '[data-af="rpe"]'); if (f) f.focus();
+      const [field, msg] = actualProblem(s.actual);
+      toast(`Set ${si + 1}: ${msg}`, true);
+      const f = row.querySelector(`[data-af="${field}"]`); if (f) { f.classList.add('bad'); f.focus(); }
       return;
     }
     s.done = true; save(); refreshSet(ei, si);
@@ -1266,7 +1273,7 @@ const actions = {
   submit: () => {
     const dr = D.draft;
     if (!dr.date || dr.date > today()) { toast('Pick a valid workout date', true); return; }
-    for (const it of dr.items) for (let i = 0; i < it.sets.length; i++) if (it.sets[i].done && !validActual(it.sets[i].actual)) { toast(`Check ${exName(it.exerciseId)} set ${i + 1}`, true); return; }
+    for (const it of dr.items) for (let i = 0; i < it.sets.length; i++) if (it.sets[i].done && !validActual(it.sets[i].actual)) { toast(`${exName(it.exerciseId)} set ${i + 1}: ${actualProblem(it.sets[i].actual)[1]}`, true); return; }
     const all = dr.items.flatMap(i => i.sets), done = all.filter(s => s.done).length;
     if (!done) {
       if (dr.mode === 'edit' && D.sessions.some(s => s.id === dr.sessionId)) {
@@ -1279,7 +1286,7 @@ const actions = {
     let prs = 0;
     const entries = dr.items.map(it => {
       const sets = it.sets.map(s => ({ label: s.label, warmup: !!s.warmup, note: s.note || '', target: { ...s.target },
-        actual: s.done ? { weight: num(s.actual.weight), reps: parseInt(s.actual.reps, 10), rpe: String(s.actual.rpe).trim() === '' ? null : num(s.actual.rpe) } : { weight: null, reps: null, rpe: null }, done: !!s.done }));
+        actual: s.done ? { weight: num(s.actual.weight), reps: intOf(s.actual.reps), rpe: nfkc(s.actual.rpe) === '' ? null : num(s.actual.rpe) } : { weight: null, reps: null, rpe: null }, done: !!s.done }));
       const e = { exerciseId: it.exerciseId, exerciseName: exName(it.exerciseId), notes: it.notes || '', userNote: (it.userNote || '').trim(), sets };
       const b = bestSet(e), best = bestE1(it.exerciseId, dr.sessionId); if (b && best && b.e1 > best + 1e-9) prs++;
       return e;
